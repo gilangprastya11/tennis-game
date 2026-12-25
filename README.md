@@ -2,7 +2,35 @@
 
 3D tennis in the browser. One person hosts, everyone else joins with a 6-digit PIN or QR code. Up to 12 people; bots fill empty places.
 
-## Play
+![A serve at 170 km/h and a rally on the harbour court](docs/pictures/rally.webp)
+
+## Four courts
+
+| | |
+| --- | --- |
+| ![Harbour court on a pier over a lagoon](docs/pictures/harbour.jpg) **Harbour**, a pier over the lagoon | ![Clay court between green rice terraces](docs/pictures/terraces.jpg) **Rice terraces**, up in the green hills |
+| ![Blue court on a roof at night](docs/pictures/rooftop.jpg) **City rooftop**, forty floors up at night | ![Grass court in a full stadium](docs/pictures/stadium.jpg) **Centre court**, full stands at sunset |
+
+## Play together
+
+Friends scan the code or type the PIN. Nobody installs anything.
+
+![The lobby, with a PIN, a QR code and four players at the net](docs/pictures/lobby.jpg)
+
+Play on the phone's own screen, or use the phone as a racket while everyone watches one big screen.
+
+<p>
+  <img src="docs/pictures/phone.jpg" width="240" alt="A doubles match on a phone">
+  <img src="docs/pictures/racket.jpg" width="240" alt="A phone used as a racket, filling the power bar for a serve">
+</p>
+
+## Make your own player
+
+Pick a person or an animal, then the face, hair, clothes and gear.
+
+![The player maker, with a person in a striped shirt](docs/pictures/player.jpg)
+
+## Run it yourself
 
 Needs Node 20 or newer.
 
@@ -34,7 +62,9 @@ Your player runs to the ball. A ring closes on your feet: swing when it meets th
 | Slice, lob, drop | K, L, I | buttons; flick down for a drop | B, Y, X |
 | Switch camera | V | | |
 
-Auto-run is slower than steering, so wide shots win points unless you move. After four shots a rally heats up: faster ball, stricter timing.
+Auto-run is slower than steering, so wide shots win points unless you move. A full-power serve is fast and hard to return, but needs better timing. A soft one is safe.
+
+After four shots a rally heats up: faster ball, stricter timing.
 
 ## Develop
 
