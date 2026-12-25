@@ -31,7 +31,8 @@ export const bots = {
     for (const p of list) {
       p.plan = p.ai = null;
       p.tc = 0;
-      p.reactAt = this.t + (p.bot ? this._level(p).react : 0.16) * (0.8 / this.k);
+      const surprise = Math.max(0, (this.ball.heavy ?? 1) - 1) * 0.25; // a strong serve is on you before you move
+      p.reactAt = this.t + ((p.bot ? this._level(p).react : 0.16) + surprise) * (0.8 / this.k);
     }
     const land = this.bounceList[0];
     if (this.netAt < Infinity || !land) return;

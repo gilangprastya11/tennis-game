@@ -13,12 +13,14 @@ function helpBlock() {
           ['Left thumb', 'steers'],
           ['Right thumb', 'tap to swing, flick to aim'],
           ['Slice, Lob, Drop', 'change your next swing'],
+          ['To serve', 'hold for power, let go to toss, tap to hit'],
         ]
       : [
           [keys('Space'), 'swing'],
           [keys('W', 'A', 'S', 'D'), 'steer, and aim when you swing'],
           [keys('K', 'L', 'I'), 'slice, lob, drop shot'],
           [keys('V'), 'change the camera'],
+          ['To serve', 'hold Space for power, let go to toss, press to hit'],
         ];
   return h(
     'div.help',
@@ -29,7 +31,7 @@ function helpBlock() {
       null,
       rows.map(([k, what]) => [h('dt', null, k), h('dd', null, what)]),
     ),
-    h('p', null, 'To serve, swing once to toss the ball and again to hit it.'),
+    h('p', null, 'A full-power serve is fast, but needs better timing. A soft one is safe.'),
   );
 }
 

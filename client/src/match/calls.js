@@ -52,7 +52,8 @@ export function pop(e, by) {
             : off < 0
               ? 'Early'
               : 'Late';
-  el.textContent = t;
+  // your own serve always shows its speed, so you can feel what the power bar does
+  el.textContent = e?.type === 'serve' && !by && !t.includes('km/h') ? `${t}, ${e.kmh} km/h` : t;
   el.className = `pop on ${e?.q ?? 'miss'}`;
   clearTimeout(pop.t);
   pop.t = setTimeout(() => el.classList.remove('on'), 750);
@@ -61,6 +62,8 @@ export function pop(e, by) {
 export function noteTiming(ev) {
   for (const e of ev ?? []) if (e.e === 'swing' && e.id === S.you) early.off = e.off ?? null;
 }
+
+const HOLD = touch ? 'Hold for power, let go to toss' : 'Hold Space for power, let go to toss';
 
 export function prompt() {
   const p = who(S.serving),
@@ -72,8 +75,8 @@ export function prompt() {
   if (S.phase === 'serve')
     return mine
       ? S.second
-        ? 'Second serve. Swing to toss, swing again to hit'
-        : 'Your serve. Swing to toss, swing again to hit'
+        ? `Second serve. ${HOLD}`
+        : `Your serve. ${HOLD}`
       : p && !p.bot
         ? `${p.name} to serve`
         : '';

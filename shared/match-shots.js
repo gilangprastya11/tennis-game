@@ -12,16 +12,31 @@ import {
   QUALITY,
   REACH,
   SCATTER,
+  SERVE,
   TOSS_IDEAL,
   TOSS_K,
   TOSS_V,
   TOSS_Y,
   clamp,
+  serveAt,
 } from './rules.js';
 import { SHOT_TYPES, ballAt, bounces, launch, netHit, tracePath } from './ball.js';
 
 /** Part of Match, which is put together in match.js. */
 export const shots = {
+  /** The server let go of the button. power 0..1 decides how hard the serve will be. */
+  toss(id, power = 0.5) {
+    if (id !== this.serving || this.phase !== 'serve' || this.tossAsked) return;
+    this.tossAsked = true;
+    this.charge = clamp(power, 0, 1);
+    this._maybeToss();
+  },
+  /** Tosses when asked and in place, or when the server has waited too long. */
+  _maybeToss() {
+    const p = this.players.get(this.serving),
+      ready = this.tossAsked && this.t - this.since > 0.7 && this._near(p, 0.8);
+    if (ready || this.t >= this.tossAt) this._toss();
+  },
   _toss() {
     const p = this.players.get(this.serving),
       s = sideOf(p.team);
@@ -35,6 +50,7 @@ export const shots = {
     );
     this._setPhase('toss');
     p.tc = this.t + TOSS_IDEAL;
+    if (p.bot) this.charge = this._level(p).serve * (this.second ? 0.7 : 1);
     if (p.bot)
       p.ai = {
         pressAt: p.tc - LEAD + this._gauss() * this._level(p).sigma * 0.6,
@@ -51,13 +67,15 @@ export const shots = {
   _swingServe(p, inp, tp) {
     const err = tp + LEAD - p.tc;
     if (p.swing || err < -0.32) return;
-    const a = Math.abs(err);
+    const charge = inp.motion ? (inp.power ?? 0.5) : this.charge; // a swung phone is as strong as the swing
+    const a = Math.abs(err) / serveAt(SERVE.timing, charge);
     let q = a < 0.05 ? 'perfect' : a < 0.12 ? 'good' : a < 0.2 ? 'ok' : 'poor';
     if (inp.motion && q === 'ok') q = 'good';
     const aim = inp.aim ?? { x: clamp(err / 0.13, -1, 1) * sideOf(p.team), z: 0 };
     this._startSwing(p, {
       type: 'serve',
       kind: 'serve',
+      charge,
       q,
       off: err,
       tp,
@@ -83,7 +101,10 @@ export const shots = {
       ) +
       this._gauss() * sc * 0.5;
     let z = -s * (COURT.service - 0.55 - m * 0.8 + this._gauss() * sc * 0.4);
-    const risk = chill ? 0 : (sw.q === 'poor' ? 0.2 : sw.q === 'ok' ? 0.07 : 0) * (this.second ? 0.4 : 1);
+    const bold = Math.max(0, sw.charge * 2 - 1), // 0 up to normal power, 1 at full power
+      base = { perfect: 0, good: bold * 0.02, ok: 0.07, poor: 0.2 }[sw.q],
+      mercy = this.second ? 0.4 + 0.6 * bold : 1; // a second serve is safer, unless you go for it again
+    const risk = chill ? 0 : base * serveAt(SERVE.risk, sw.charge) * mercy;
     const fail = this.rand() < risk;
     const intoNet = fail && this.rand() < 0.5;
     if (fail && !intoNet) z -= s * (0.9 + this.rand());
@@ -92,7 +113,10 @@ export const shots = {
       x = this.boxX * clamp(x * this.boxX, 0.05, COURT.halfWidthSingles - 0.05);
       z = -s * clamp(Math.abs(z), 3, COURT.service - 0.08);
     }
-    const power = { perfect: 1.14, good: 1, ok: 0.86, poor: 0.68 }[sw.q] * (this.second ? 0.88 : 1);
+    const power =
+      { perfect: 1.14, good: 1, ok: 0.86, poor: 0.68 }[sw.q] *
+      serveAt(SERVE.power, sw.charge) *
+      (this.second ? 0.88 : 1);
     this._shoot(p, sw, 'serve', from, { x, z }, { power, intoNet });
   },
   /** inp: { type, aim: {x,z} in world axes or null for timing aim, power 0..1, motion } ; at: when the player saw themselves press */
@@ -101,7 +125,7 @@ export const shots = {
     if (!p || !this.court[p.team].includes(id)) return false;
     const tp = clamp(Number.isFinite(at) ? at : this.t, this.t - MAX_LAG, this.t);
     if (id === this.serving && this.phase === 'serve') {
-      if (this.t - this.since > 0.7 && this._near(p, 0.8)) this._toss();
+      this.toss(id, inp.motion ? 0.5 : inp.power);
       return true;
     }
     if (id === this.serving && this.phase === 'toss') {
@@ -116,7 +140,7 @@ export const shots = {
       this._startSwing(p, { type, kind: 'fore', q: 'miss', tp, tHit: tp + LEAD, fh: true, done: true });
       return true;
     }
-    const kk = this.k / 0.8,
+    const kk = (this.k / 0.8) * (this.ball.heavy ?? 1),
       err = tp + LEAD - hit.t,
       a = Math.abs(err) * kk * (1 + Math.min(1.6, this._heat() * 0.11));
     let qi = a < 0.055 ? 3 : a < 0.13 ? 2 : a < 0.22 ? 1 : 0;
@@ -181,7 +205,7 @@ export const shots = {
   },
   _bestContact(p, tp) {
     const w = this._playable(p.team),
-      kk = this.k / 0.8;
+      kk = (this.k / 0.8) * (this.ball.heavy ?? 1);
     const a = Math.max(w.lo, tp + LEAD - LATE / kk),
       z = Math.min(w.hi, tp + LEAD + EARLY / kk);
     let best = null;
@@ -228,6 +252,10 @@ export const shots = {
     }
     const heat = this._heat(),
       tired = { perfect: 0, good: 0.006, ok: 0.025, poor: 0.05 }[sw.q] * heat;
+    // the return of a strong serve goes wrong more often when it is rushed
+    const rushed = Math.max(0, (this.ball.heavy ?? 1) - 1) * { perfect: 0, good: 0.05, ok: 0.22, poor: 0.4 }[sw.q];
+    netRisk += rushed * 0.65;
+    longRisk += rushed * 0.35;
     if (chill) netRisk = longRisk = 0;
     netRisk += Math.min(0.3, tired);
     longRisk += Math.min(0.2, tired * 0.6);
@@ -255,7 +283,12 @@ export const shots = {
       p.stats.perfect++;
       p.stats.score += 10;
     }
-    this._setBall(segs, { type, by: p.id, team: p.team, q: sw.q });
+    // a strong, well-timed serve is hard to return; a soft or mistimed one is not
+    const heavy =
+      type !== 'serve'
+        ? 1
+        : serveAt(SERVE.heavy, sw.q === 'poor' || sw.q === 'ok' ? Math.min(0.5, sw.charge) : sw.charge);
+    this._setBall(segs, { type, by: p.id, team: p.team, q: sw.q, heavy });
     const v = segs[0].v;
     this._emit('hit', {
       id: p.id,

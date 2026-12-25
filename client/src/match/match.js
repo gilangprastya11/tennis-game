@@ -9,6 +9,7 @@ import { drawTop } from './scoreboard.js';
 import { touchControls } from '../app/input.js';
 import { sfx } from '../sound/sfx.js';
 import { call, pointText, pop } from './calls.js';
+import { servePhase } from './serve-power.js';
 
 export async function enterMatch(st) {
   S.score = st.score;
@@ -17,6 +18,7 @@ export async function enterMatch(st) {
   S.lineup = st.lineup;
   S.cfg = st.cfg;
   S.off = null;
+  servePhase(st.phase);
   $('dialog')?.close();
   if (S.device === 'pad') {
     show('match', h('div.pad'));
@@ -78,6 +80,7 @@ export function onView(type, e) {
     S.phase = e.phase;
     S.serving = e.serving;
     S.second = e.second;
+    servePhase(e.phase);
     if (ch) drawTop();
   } else if (type === 'point') {
     S.score = e.score;

@@ -31,8 +31,10 @@ export const buzz = (p) => {
 };
 
 export class Controls {
-  constructor({ move, swing, cheer, active }) {
-    this.cb = { move, swing, cheer, active };
+  /** serve: { ready(), start(), letGo(), cancel() }, used when a press should fill the power bar instead of swinging */
+  constructor({ move, swing, cheer, active, serve }) {
+    this.cb = { move, swing, cheer, active, serve };
+    this.holding = null;
     this.held = {};
     this.stick = { x: 0, y: 0 };
     this.pad = { x: 0, y: 0 };
@@ -53,10 +55,11 @@ export class Controls {
         e.preventDefault();
       } else if (SHOTS[e.code]) {
         e.preventDefault();
-        if (!e.repeat) this.fire(SHOTS[e.code]);
+        if (!this._hold(e.code) && !e.repeat) this.fire(SHOTS[e.code]);
       } else if (e.code === 'KeyC' && !e.repeat) cheer();
     });
     addEventListener('keyup', (e) => {
+      this._letGo(e.code);
       if (KEYS[e.code]) {
         this.held[KEYS[e.code]] = false;
         this._move();
@@ -65,7 +68,23 @@ export class Controls {
     addEventListener('blur', () => this.release());
     document.addEventListener('visibilitychange', () => document.hidden && this.release());
   }
+  /** Returns true when this press belongs to a serve. */
+  _hold(key) {
+    if (this.holding !== null) return true;
+    if (!this.cb.serve?.ready()) return false;
+    this.holding = key;
+    this.cb.serve.start();
+    return true;
+  }
+  _letGo(key) {
+    if (this.holding !== key) return false;
+    this.holding = null;
+    this.cb.serve.letGo();
+    return true;
+  }
   release() {
+    this.holding = null;
+    this.cb.serve?.cancel();
     this.held = {};
     this.stick = { x: 0, y: 0 };
     this.pad = { x: 0, y: 0 };
@@ -116,7 +135,8 @@ export class Controls {
       [3, 'lob'],
       [2, 'drop'],
     ]) {
-      if (b(i) && !this.btn[i]) this.fire(t);
+      if (b(i) && !this.btn[i] && !this._hold(`pad${i}`)) this.fire(t);
+      if (!b(i)) this._letGo(`pad${i}`);
       this.btn[i] = b(i);
     }
   }
@@ -164,8 +184,9 @@ export class Controls {
     let f = null;
     swingEl.addEventListener('pointerdown', (e) => {
       swingEl.setPointerCapture(e.pointerId);
-      f = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
       e.preventDefault();
+      if (this._hold(`touch${e.pointerId}`)) return;
+      f = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
     });
     swingEl.addEventListener('pointermove', (e) => {
       if (!f || e.pointerId !== f.id) return;
@@ -186,6 +207,7 @@ export class Controls {
       });
     });
     const up = (e) => {
+      if (this._letGo(`touch${e.pointerId}`)) return;
       if (!f || e.pointerId !== f.id) return;
       const ms = performance.now() - f.t;
       f = null;
@@ -193,8 +215,9 @@ export class Controls {
       this.fire('drive', { at: Math.min(ms, 160) });
     };
     swingEl.addEventListener('pointerup', up);
-    swingEl.addEventListener('pointercancel', () => {
+    swingEl.addEventListener('pointercancel', (e) => {
       f = null;
+      if (this.holding === `touch${e.pointerId}`) this.release();
     });
   }
   _mark(el, f, dx, dy) {

@@ -18,6 +18,14 @@
 .hud:has(.arms) .hint {
   bottom: calc(112px + var(--safe-b));
 }
+.hud:has(.arms) .power {
+  bottom: calc(112px + var(--safe-b));
+}
+.pad .power {
+  z-index: 1;
+  top: calc(150px + var(--safe-t));
+  bottom: auto;
+}
 
 @media (max-width: 720px) {
   .home {
@@ -404,6 +412,15 @@
   .hint {
     bottom: auto;
     top: 58px;
+  }
+  .hud:has(.arms) .power,
+  .power,
+  .pad .power {
+    /* at the side, so the opponent and the racket's text stay visible */
+    top: 62px;
+    bottom: auto;
+    left: calc(12px + env(safe-area-inset-left));
+    translate: none;
   }
   body[data-screen='match'] #toast {
     top: auto;

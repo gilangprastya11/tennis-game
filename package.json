@@ -13,7 +13,7 @@
     "preshare": "vite build",
     "share": "node server/share.js",
     "test": "node --test \"test/*.test.js\"",
-    "test:e2e": "node test/e2e.js && node test/e2e-looks.js && node test/e2e-join.js && node test/e2e-buttons.js",
+    "test:e2e": "node test/e2e.js && node test/e2e-looks.js && node test/e2e-join.js && node test/e2e-buttons.js && node test/e2e-serve.js",
     "assets": "node tools/build-assets.js && node tools/faces.js",
     "format": "prettier --write client/src shared server test --log-level warn"
   },

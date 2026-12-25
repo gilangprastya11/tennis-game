@@ -17,6 +17,7 @@ export const guesses = {
         cfg: this.cfg,
         phase: this.phase,
         second: this.second,
+        charge: this.charge ?? 0.5,
         rally: this.rally,
         path: this.path,
         player: { id: this.me, team: c.team, x: c.pos.x, z: c.pos.z, tc: this.tc.get(this.me) || 0 },

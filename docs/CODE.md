@@ -10,6 +10,7 @@
 | The camera button and its pictures | `client/src/match/camera-panel.js`, `camera-pictures.js` |
 | The score bar | `client/src/match/scoreboard.js` |
 | Words like "Perfect" and "Your serve" | `client/src/match/calls.js` |
+| The power bar when you serve | `client/src/match/serve-power.js`; its strength and risk are `SERVE` in `shared/rules.js` |
 | A phone used as a racket | `client/src/match/racket.js` |
 | Home, join, lobby or results screens | `client/src/screens/` |
 | Your own player reacting at once on a slow connection | `client/src/court/view-own.js`, `predict.js` |

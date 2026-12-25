@@ -14,9 +14,9 @@ export const CHAR_NAMES = {
 };
 
 export const LEVELS = {
-  easy: { sigma: 0.135, miss: 0.12, speed: 3.9, react: 0.42, smart: 0.25 },
-  medium: { sigma: 0.058, miss: 0.028, speed: 5.0, react: 0.21, smart: 0.8 },
-  hard: { sigma: 0.036, miss: 0.012, speed: 5.5, react: 0.15, smart: 0.95 },
+  easy: { serve: 0.3, sigma: 0.135, miss: 0.12, speed: 3.9, react: 0.42, smart: 0.25 },
+  medium: { serve: 0.5, sigma: 0.058, miss: 0.028, speed: 5.0, react: 0.21, smart: 0.8 },
+  hard: { serve: 0.75, sigma: 0.036, miss: 0.012, speed: 5.5, react: 0.15, smart: 0.95 },
 };
 
 export const MAX_LAG = 0.4; // how far back in time a swing may be judged, for players far from the server
@@ -34,6 +34,18 @@ export const HUMAN_SPEED = 5.7,
 export const TOSS_V = 5.42,
   TOSS_Y = 1.25,
   TOSS_K = 0.9;
+
+/** How hard you serve, chosen by holding the button. Each list is for a soft, a normal and a full-power serve. */
+export const SERVE = {
+  fill: 0.9, // seconds to fill the bar
+  power: [0.72, 1, 1.3],
+  timing: [1.25, 1, 0.65], // how wide the timing windows are
+  risk: [0.3, 1, 4.5], // how often a badly timed serve is a fault
+  heavy: [0.8, 1, 2], // how exact the timing of the return has to be
+};
+/** Reads one of those lists at a power between 0 and 1. */
+export const serveAt = ([soft, normal, full], v) =>
+  v < 0.5 ? soft + (normal - soft) * v * 2 : normal + (full - normal) * (v * 2 - 1);
 
 export const TOSS_IDEAL = 0.78 / TOSS_K;
 export const QUALITY = ['poor', 'ok', 'good', 'perfect'];

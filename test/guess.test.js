@@ -61,3 +61,24 @@ test('a swing at nothing is not shown as a hit', () => {
   const player = { id: 'h', team: 0, x: 0, z: 12, tc: 0 };
   assert.equal(guessShot({ t: 5, k: 0.8, cfg: { doubles: false }, phase: 'rally', path: null, player }, {}, 5), null);
 });
+test('the serve you see at once is as strong as the one the server plays', () => {
+  for (const power of [0, 0.4, 1]) {
+    const m = new Match({ doubles: false, games: 1, seed: 9 });
+    m.addPlayer({ id: 'h', name: 'H', char: 'ayu', team: 0 });
+    m.start();
+    for (let i = 0; i < 600 && !(m.phase === 'serve' && m.t - m.since > 1); i++) m.step(DT);
+    m.toss('h', power);
+    const p = m.players.get('h');
+    while (m.t < p.tc - LEAD) m.step(DT);
+    const inp = { type: 'drive', aim: { x: 0.3, z: 0 }, power: 0.5 };
+    const player = { id: 'h', team: 0, x: p.x, z: p.z, tc: p.tc };
+    const now = { t: m.t, k: m.k, cfg: m.cfg, phase: 'toss', second: false, charge: power, rally: 0, path: m.ball };
+    const g = guessShot({ ...now, player }, inp, m.t);
+    m.flush();
+    m.swing('h', inp, m.t);
+    for (let i = 0; i < 20; i++) m.step(DT);
+    const hit = m.flush().find((e) => e.e === 'hit');
+    assert.equal(g.hit.q, hit.q);
+    assert.ok(Math.abs(g.hit.kmh - hit.kmh) < 5, `${g.hit.kmh} and ${hit.kmh} km/h`);
+  }
+});

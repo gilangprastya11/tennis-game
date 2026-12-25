@@ -163,6 +163,9 @@ export class Room {
         );
         break;
       }
+      case 'toss':
+        if (this.match && p.plays) this.match.toss(p.id, Number.isFinite(m.p) ? m.p : 0.5);
+        break;
       case 'ping':
         send(p.sock, { k: 'pong', c: m.c, t: this.match?.t ?? 0 });
         break;

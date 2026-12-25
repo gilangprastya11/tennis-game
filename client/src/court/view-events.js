@@ -173,7 +173,8 @@ export const events = {
     this.squash = 1;
     this.squashUp = false;
     if (big || e.type === 'smash') this._star(e, big ? '#ffe45c' : '#fff7c9', big ? 0.46 : 0.36, true);
-    if (e.type === 'smash' || (e.type === 'serve' && big)) this.cams.forEach((k) => (k.userData.shake = 0.16));
+    if (e.type === 'smash' || (e.type === 'serve' && (big || e.kmh > 160)))
+      this.cams.forEach((k) => (k.userData.shake = 0.16));
   },
   /** inp and tp: what was sent to the server. */
   localSwing(inp, tp) {

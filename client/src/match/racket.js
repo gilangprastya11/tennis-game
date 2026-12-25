@@ -9,6 +9,7 @@ import { face, h } from '../app/dom.js';
 import { controls, touchControls } from '../app/input.js';
 import { net } from '../app/session.js';
 import { menu } from '../screens/menu.js';
+import { servePhase } from './serve-power.js';
 
 export function padFeed(m) {
   const o = m.t - performance.now() / 1000;
@@ -24,6 +25,7 @@ export function padFeed(m) {
       S.phase = e.phase;
       S.serving = e.serving;
       S.second = e.second;
+      servePhase(e.phase);
       draw = true;
     } else if (e.e === 'point') {
       S.score = e.score;

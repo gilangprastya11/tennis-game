@@ -29,7 +29,8 @@ Your player runs to the ball. A ring closes on your feet: swing when it meets th
 | | Keyboard | Touch | Gamepad |
 | --- | --- | --- | --- |
 | Steer and aim | WASD or arrows | left thumb; flick direction aims | left stick |
-| Swing, and serve (toss, then hit) | Space | tap or flick on the right | A |
+| Swing | Space | tap or flick on the right | A |
+| Serve | hold Space for power, let go to toss, press to hit | hold on the right, let go, tap | hold A, let go, press |
 | Slice, lob, drop | K, L, I | buttons; flick down for a drop | B, Y, X |
 | Switch camera | V | | |
 

@@ -217,6 +217,8 @@ export class Match {
     const sx = s * right * (this.cfg.doubles ? 1.9 : 1.0);
     this.boxX = -Math.sign(sx);
     this.serving = server;
+    this.charge = 0.5;
+    this.tossAsked = false;
     const receiver = this.court[1 - team][this.slots === 1 ? 0 : even ? 0 : 1];
     this.receiver = receiver;
     for (const p of this.onCourt()) {
@@ -251,7 +253,7 @@ export class Match {
     this.t += dt;
     if (this.phase === 'idle' || this.phase === 'over') return;
     if (this.phase === 'intro' && this.t >= this.until) this._setupPoint();
-    else if (this.phase === 'serve' && this.t >= this.tossAt) this._toss();
+    else if (this.phase === 'serve') this._maybeToss();
     else if (this.phase === 'toss') this._tossStep();
     else if (this.phase === 'fault' && this.t >= this.until) {
       this.second = true;
@@ -402,6 +404,7 @@ export class Match {
             by: this.ball.by,
             team: this.ball.team,
             q: this.ball.q,
+            heavy: this.ball.heavy,
             land: this.ball.type === 'toss' || this.netAt < Infinity ? null : (this.bounceList[0] ?? null),
           }
         : null,

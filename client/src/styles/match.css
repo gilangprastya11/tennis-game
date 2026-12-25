@@ -180,6 +180,43 @@
 .hint.on {
   opacity: 1;
 }
+/* the power of your serve, shown in place of the hint while you hold */
+.power {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18px + var(--safe-b));
+  translate: -50%;
+  width: 190px;
+  padding: 6px 12px 10px;
+  border-radius: var(--round);
+  background: var(--sea);
+  color: #fff;
+  font-size: 0.87rem;
+  text-align: center;
+  pointer-events: none;
+}
+.power b {
+  font-weight: 650;
+}
+.power div {
+  height: 10px;
+  margin-top: 4px;
+  border-radius: 5px;
+  background: #ffffff2e;
+  overflow: hidden;
+}
+.power i {
+  display: block;
+  height: 100%;
+  background: var(--mari);
+  transform-origin: 0 50%;
+}
+.power.strong i {
+  background: #ff6a4d;
+}
+.hud:has(.power) .hint {
+  visibility: hidden;
+}
 .pop {
   position: absolute;
   left: 50%;

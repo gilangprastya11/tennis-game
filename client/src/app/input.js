@@ -7,6 +7,7 @@ import { net } from './session.js';
 import { view } from './stage.js';
 import { padTime } from '../match/racket.js';
 import { h } from './dom.js';
+import { myServe, servePower, toss } from '../match/serve-power.js';
 
 const playing = () => S.screen === 'match' && me()?.plays && S.lineup?.court.flat().includes(S.you);
 /** 1 when this player's screen shows the court from team 0's end, -1 from the other end, 'tv' from the side. */
@@ -40,6 +41,7 @@ export const controls = new Controls({
       if (S.lineup?.bench.flat().includes(S.you)) net.send({ k: 'cheer' });
       return;
     }
+    if (myServe()) return toss(motion ? 0.5 : power);
     const court = aim ? toCourt(aim).map((v) => +v.toFixed(2)) : null;
     const t = (S.device === 'pad' ? padTime() : view.rt) - at / 1000;
     net.send({
@@ -54,6 +56,7 @@ export const controls = new Controls({
       view.localSwing({ type, aim: court && { x: court[0], z: court[1] }, power, motion: !!motion }, t);
   },
   cheer: () => net.send({ k: 'cheer' }),
+  serve: { ...servePower, ready: () => playing() && servePower.ready() },
 });
 
 export function touchControls(root) {

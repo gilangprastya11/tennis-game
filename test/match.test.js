@@ -391,3 +391,59 @@ test('a server who steers while walking to their spot is not snapped sideways', 
   assert.ok(jump < 0.2, `moved ${jump} m in one step`);
   assert.ok(Math.abs(p.z - p.home.z) < 0.3, 'reaches the baseline');
 });
+
+/** Serves once at this power, pressing `off` seconds away from the perfect moment. Returns the hit. */
+function serve(power, off = 0, seed = 9) {
+  const m = humanMatch({ seed });
+  m.toss('h', power);
+  assert.equal(m.phase, 'toss');
+  run(m, 2, (q) => q.t < q.players.get('h').tc - LEAD + off);
+  m.swing('h', { type: 'drive', aim: { x: 0, z: 0 } }, m.players.get('h').tc - LEAD + off);
+  const hit = run(m, 1, (q) => q.phase === 'toss').find((e) => e.e === 'hit');
+  return { ...hit, land: m.bounceList[0], box: m.boxX };
+}
+test('holding longer serves harder, and a perfect serve is in at any power', () => {
+  const speeds = [0, 0.25, 0.5, 0.75, 1].map((v) => serve(v));
+  const kmh = speeds.map((s) => s.kmh);
+  for (let i = 1; i < kmh.length; i++) assert.ok(kmh[i] > kmh[i - 1] + 8, `each step is faster: ${kmh}`);
+  for (const s of speeds) {
+    assert.equal(s.q, 'perfect');
+    assert.ok(inServiceBox(s.land.x, s.land.z, 1, s.box));
+  }
+});
+test('a full-power serve needs better timing than a soft one', () => {
+  assert.equal(serve(0, 0.055).q, 'perfect');
+  assert.equal(serve(0.5, 0.055).q, 'good');
+  assert.equal(serve(0.5, 0.1).q, 'good');
+  assert.equal(serve(1, 0.1).q, 'ok');
+});
+test('a badly timed serve goes out more often at full power', () => {
+  const faults = (v) => {
+    let n = 0;
+    for (let seed = 1; seed <= 150; seed++) {
+      const m = humanMatch({ seed });
+      m.toss('h', v);
+      run(m, 2, (q) => q.t < q.players.get('h').tc - LEAD + 0.12);
+      m.swing('h', { aim: { x: 0, z: 0 } }, m.players.get('h').tc - LEAD + 0.12);
+      if (run(m, 2.5, (q) => q.phase === 'toss' || q.rally < 2).some((e) => e.e === 'fault')) n++;
+    }
+    return n;
+  };
+  const soft = faults(0),
+    full = faults(1);
+  assert.ok(full > soft + 15, `${soft} soft and ${full} full-power faults`);
+});
+test('letting go early waits until the server is in place, and only the server can toss', () => {
+  const m = new Match({ doubles: false, games: 1, seed: 9 });
+  m.addPlayer({ id: 'h', name: 'H', char: 'ayu', team: 0 });
+  m.start();
+  run(m, 6, (q) => q.phase !== 'serve');
+  m.toss(m.court[1][0], 1);
+  assert.equal(m.tossAsked, false);
+  m.toss('h', 0.9);
+  m.toss('h', 0.1);
+  assert.equal(m.phase, 'serve');
+  run(m, 3, (q) => q.phase === 'serve');
+  assert.equal(m.phase, 'toss');
+  assert.equal(m.charge, 0.9, 'the first press counts');
+});

@@ -18,7 +18,7 @@ class OneSwing extends Match {
 }
 
 /**
- * now: { t, k, cfg, phase, second, rally, path, player: { id, team, x, z, tc } }, inp: the swing, tp: when it was pressed.
+ * now: { t, k, cfg, phase, second, charge, rally, path, player: { id, team, x, z, tc } }, inp: the swing, tp: when it was pressed.
  * Returns { swing, ball, hit }, or null when the swing would miss.
  */
 export function guessShot(now, inp, tp) {
@@ -44,10 +44,11 @@ export function guessShot(now, inp, tp) {
     cfg: now.cfg,
     phase: now.phase,
     second: now.second,
+    charge: now.charge ?? 0.5,
     rally: now.rally,
     serving: now.phase === 'toss' ? p.id : null,
     boxX: -Math.sign(p.x),
-    ball: { segs: path.segs, type: path.type, team: path.team, by: path.by, q: path.q },
+    ball: { segs: path.segs, type: path.type, team: path.team, by: path.by, q: path.q, heavy: path.heavy },
     bounceList: list,
     bounceIdx: list.filter((b) => b.t <= tp).length,
     netAt: netHit(path.segs)?.t1 ?? Infinity,
