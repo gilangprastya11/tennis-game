@@ -3,9 +3,7 @@ import { Net } from './net.js';
 import { S } from './state.js';
 import { stopDemo, syncVenue, view } from './stage.js';
 import { $, shake, toast } from './widgets.js';
-import { enterMatch } from '../match/match.js';
-import { applyView } from '../match/camera.js';
-import { drawTop } from '../match/scoreboard.js';
+import { enterMatch, refreshMatch } from '../match/match.js';
 import { drawPad, padFeed } from '../match/racket.js';
 import { podium } from '../screens/podium.js';
 import { noteTiming } from '../match/calls.js';
@@ -39,8 +37,7 @@ export const net = new Net((m) => {
       syncVenue();
       if (m.room.stage !== was || S.screen === 'lobby') route();
       else if (S.screen === 'match') {
-        applyView();
-        drawTop();
+        refreshMatch();
         if (S.device === 'pad') drawPad();
       } else if (S.screen === 'podium') podium();
       break;

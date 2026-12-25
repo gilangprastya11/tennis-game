@@ -65,7 +65,10 @@ export function noteTiming(ev) {
 export function prompt() {
   const p = who(S.serving),
     mine = S.serving === S.you,
-    m = me();
+    m = me(),
+    waiting = m?.plays && S.lineup?.bench.flat().includes(S.you);
+  if (waiting && S.lineup.court[m.team].some((id) => who(id)?.filler))
+    return 'You\u2019re in! You take over from a bot at the next point';
   if (S.phase === 'serve')
     return mine
       ? S.second
@@ -75,8 +78,7 @@ export function prompt() {
         ? `${p.name} to serve`
         : '';
   if (S.phase === 'toss' && mine) return 'Swing when the ring closes';
-  if (m?.plays && S.lineup?.bench.flat().includes(S.you))
-    return touch ? 'You play after this game. Tap to cheer' : 'You play after this game. Press C to cheer';
+  if (waiting) return touch ? 'You play after this game. Tap to cheer' : 'You play after this game. Press C to cheer';
   return '';
 }
 

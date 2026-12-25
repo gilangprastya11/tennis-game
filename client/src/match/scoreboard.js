@@ -4,6 +4,7 @@ import { face, h } from '../app/dom.js';
 import { $, corner, ibtn, plates } from '../app/widgets.js';
 import { cameraButton } from './camera-panel.js';
 import { menu } from '../screens/menu.js';
+import { joinIn, onlyWatching } from '../screens/join-in.js';
 
 function scoreRow() {
   const L = S.lineup,
@@ -39,6 +40,7 @@ export function drawTop() {
   const top = $('.hud .top');
   if (!top || !S.lineup) return;
   top.replaceChildren(
+    ...(onlyWatching() ? [h('button.btn.host.joinin', { type: 'button', onclick: joinIn }, 'Join match')] : []),
     h('div.pin', { title: 'Room PIN' }, h('span', null, 'PIN'), h('b', null, fmt(S.pin))),
     scoreRow(),
     h('div.right', null, corner(ibtn('menu', 'Menu', menu), cameraButton())),

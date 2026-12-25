@@ -4,6 +4,7 @@ import {
   EARLY,
   LATE,
   LEAD,
+  MAX_LAG,
   LUNGE,
   MARGIN,
   POWER,
@@ -95,7 +96,7 @@ export const shots = {
   swing(id, inp = {}, at = this.t) {
     const p = this.players.get(id);
     if (!p || !this.court[p.team].includes(id)) return false;
-    const tp = clamp(Number.isFinite(at) ? at : this.t, this.t - 0.25, this.t);
+    const tp = clamp(Number.isFinite(at) ? at : this.t, this.t - MAX_LAG, this.t);
     if (id === this.serving && this.phase === 'serve') {
       if (this.t - this.since > 0.7 && this._near(p, 0.8)) this._toss();
       return true;

@@ -10,6 +10,7 @@ import { ball } from './view-ball.js';
 import { people } from './view-people.js';
 import { party } from './view-party.js';
 import { cameras } from './view-cameras.js';
+import { Predictor } from './predict.js';
 
 export class View {
   /** on(event, data) reports what the HUD should show, at the moment it is seen. */
@@ -41,7 +42,7 @@ export class View {
     setPlace(world.venue);
     this.later = [];
     this.input = { x: 0, z: 0 };
-    this.leadOff = { x: 0, z: 0 };
+    this.lead = new Predictor();
     this.rtt = 0.04;
     this.now = 0;
     this._props();
@@ -274,6 +275,7 @@ export class View {
     this.cams.forEach((c) => (c.userData.init = false));
     this.feed({ ...st.snap });
     this.rt = st.t - this.delay;
+    this.lead.reset();
     for (const c of this.chars.values()) {
       c.baseY = 0;
       c.setMood('idle', this.now);

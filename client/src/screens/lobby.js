@@ -9,6 +9,7 @@ import { $, corner, dialog, ibtn, icon, plates, seg, show, toast } from '../app/
 import { LEVEL, PACE, charPicker, thumb, venuePicker } from './pickers.js';
 import { unlockAudio } from '../sound/audio.js';
 import { menu } from './menu.js';
+import { joinIn } from './join-in.js';
 
 function joinUrl() {
   const i = S.info,
@@ -140,7 +141,7 @@ export function lobby() {
         },
         'Start match',
       )
-    : h('p.wait', null, `Waiting for ${r.people.find((p) => p.id === r.host)?.name ?? 'the host'} to start`);
+    : h('p.wait', null, 'You\u2019re in! The match begins when the host starts it.');
   if (mine.plays && !isHost) {
     // a player's own page
     show(
@@ -235,16 +236,20 @@ export function lobby() {
         h(
           'div.launch',
           null,
+          isHost && !mine.plays
+            ? h('button.btn.host.joinin', { type: 'button', onclick: joinIn }, 'Join as a player')
+            : null,
           start,
           h(
             'p.note',
             null,
+            isHost && !mine.plays ? h('strong', null, 'You\u2019re only watching on this screen') : null,
             note,
-            isHost
+            isHost && mine.plays
               ? h(
                   'button.link',
-                  { type: 'button', onclick: () => (mine.plays ? net.send({ k: 'watch' }) : profile()) },
-                  mine.plays ? 'Leave the court, just host' : 'Play on this screen too',
+                  { type: 'button', onclick: () => net.send({ k: 'watch' }) },
+                  'Leave the court, just host',
                 )
               : null,
           ),
@@ -269,33 +274,3 @@ function frameLobby() {
 }
 
 addEventListener('resize', frameLobby);
-function profile() {
-  let char = prefs.char;
-  const name = h('input.text', {
-    value: prefs.name,
-    maxLength: 14,
-    placeholder: 'Your name',
-    'aria-label': 'Your name',
-  });
-  dialog(
-    'Play on this screen',
-    h(
-      'form',
-      {
-        onsubmit: (e) => {
-          e.preventDefault();
-          prefs.name = name.value.trim() || 'Host';
-          prefs.char = char;
-          net.send({ k: 'me', name: prefs.name });
-          net.send({ k: 'play', char });
-          $('dialog')?.close();
-        },
-      },
-      name,
-      charPicker(char, (c) => {
-        char = c;
-      }),
-      h('button.btn.go', { type: 'submit' }, 'Join the match'),
-    ),
-  );
-}

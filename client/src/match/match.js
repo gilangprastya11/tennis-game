@@ -39,9 +39,7 @@ export async function enterMatch(st) {
   view.startMatch(st, S.you);
   for (const m of S.early) view.feed(m);
   S.early = null;
-  applyView();
-  drawTop();
-  if (touch && me()?.plays) touchControls($('.hud'));
+  refreshMatch();
   if (st.phase === 'intro') {
     sfx('start');
     call('Play', `First to ${st.cfg.games} ${st.cfg.games === 1 ? 'game' : 'games'}`, 1500);
@@ -60,6 +58,14 @@ export async function enterMatch(st) {
       );
     }
   }
+}
+
+/** Redraws what depends on who is in the room. Someone who joins mid-match on a phone gets their touch controls here. */
+export function refreshMatch() {
+  applyView();
+  drawTop();
+  const hud = $('.hud');
+  if (hud && touch && me()?.plays && !$('.zone')) touchControls(hud);
 }
 
 export function onView(type, e) {

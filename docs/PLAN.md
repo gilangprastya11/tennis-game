@@ -28,7 +28,7 @@ Up to 12 people. Two (or one) per side are on court; the rest of each team rotat
 
 ## Architecture
 - `shared/` court constants, ball path maths, match simulation. Runs in Node and in the browser (home-screen demo match).
-- `server/` static files + WebSocket rooms. Authoritative 60 Hz simulation, 30 Hz snapshots. Swings are judged at the moment the player saw them (lag compensation, max 250 ms).
+- `server/` static files + WebSocket rooms. Authoritative 60 Hz simulation, 30 Hz snapshots. Swings are judged at the moment the player saw them (lag compensation, max 400 ms).
 - `client/` Vite + Three.js, one file per feature: [CODE.md](CODE.md). The ball is sent as an analytic path, so it is smooth at any frame rate.
 - `tools/blender/` headless Blender 5.3 scripts that model everything; each court's lighting is baked with Cycles so phones only draw textures.
 

@@ -19,6 +19,7 @@ export const LEVELS = {
   hard: { sigma: 0.036, miss: 0.012, speed: 5.5, react: 0.15, smart: 0.95 },
 };
 
+export const MAX_LAG = 0.4; // how far back in time a swing may be judged, for players far from the server
 export const LEAD = 0.1; // seconds between pressing and the racket meeting the ball
 export const EARLY = 0.34,
   LATE = 0.17; // how far off a swing may be and still connect (normal pace)

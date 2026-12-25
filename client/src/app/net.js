@@ -15,9 +15,10 @@ export class Net {
     this.on = on;
     this.ws = null;
     this.rtt = 0.04;
+    this.pongs = 0;
     this.want = null;
     this.tries = 0;
-    setInterval(() => this.send({ k: 'ping', c: performance.now() }), 2000);
+    setInterval(() => this._ping(), 2000);
     addEventListener('online', () => this.want && !this.open && this._dial());
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && this.want && !this.open) this._dial();
@@ -45,6 +46,9 @@ export class Net {
   send(m) {
     if (this.open) this.ws.send(JSON.stringify(m));
   }
+  _ping() {
+    this.send({ k: 'ping', c: performance.now() });
+  }
   _dial() {
     clearTimeout(this.timer);
     if (this.ws && this.ws.readyState < 2) {
@@ -58,11 +62,14 @@ export class Net {
       if (ws !== this.ws) return;
       const m = JSON.parse(e.data);
       if (m.k === 'pong') {
-        this.rtt += ((performance.now() - m.c) / 1000 - this.rtt) * 0.3;
+        const trip = (performance.now() - m.c) / 1000;
+        this.rtt = this.pongs++ ? this.rtt + (trip - this.rtt) * 0.3 : trip; // trust the first one at once
         return;
       }
       if (m.k === 'welcome') {
         this.tries = 0;
+        this.pongs = 0;
+        this._ping();
         seat.set({ pin: m.pin, token: m.token });
         this.want = { ...this.want, k: 'join', pin: m.pin, token: m.token };
       }

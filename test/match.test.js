@@ -194,6 +194,11 @@ test('lag compensation: 150 ms of delay does not spoil good timing', () => {
   assert.ok(h.length > 10);
   assert.ok(h.filter((x) => x.q === 'perfect').length / h.length > 0.6);
 });
+test('a player far from the server (230 ms) still gets perfect hits', () => {
+  const h = returner({ lag: 0.3 });
+  assert.ok(h.length > 10);
+  assert.ok(h.filter((x) => x.q === 'perfect').length / h.length > 0.6);
+});
 test('timing aim: early goes left, late goes right from the player view', () => {
   const m = new Match({ doubles: false, seed: 2 });
   const aims = [-0.12, 0.1].map((off) => {

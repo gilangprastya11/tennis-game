@@ -206,12 +206,12 @@ export const events = {
       if (Math.hypot(pb[1] - pa[1], pb[2] - pa[2]) > 2) Object.assign(c.pos, { x: pb[1], z: pb[2] });
       this.tc.set(pa[0], pb[5] || pa[5]);
       if (c.mine) {
-        const lag = Math.min(0.2, this.delay + this.rtt),
-          go = this.phase === 'rally' && !(c.swing && this.rt < c.swing.tHit) ? 5.4 * Math.sqrt(this.k / 0.8) * lag : 0;
-        this.leadOff.x = damp(this.leadOff.x, this.input.x * go, 13, dt);
-        this.leadOff.z = damp(this.leadOff.z, this.input.z * go, 13, dt);
-        c.pos.x = clamp(c.pos.x + this.leadOff.x, -COURT.boundX, COURT.boundX);
-        c.pos.z += this.leadOff.z;
+        const lead = this.lead,
+          side = sideOf(c.team),
+          go = this.phase === 'rally' && !(c.swing && this.rt < c.swing.tHit);
+        lead.update(dt, this.input, Math.min(0.45, this.delay + this.rtt), this.k, go);
+        c.pos.x = clamp(c.pos.x + lead.x, -COURT.boundX, COURT.boundX);
+        c.pos.z = side * clamp((c.pos.z + lead.z) * side, 0.9, COURT.boundZ);
         if (go) {
           c.pos.vx = damp(c.pos.vx, this.input.x * 5, 1, 0.5);
           c.pos.vz = damp(c.pos.vz, this.input.z * 5, 1, 0.5);
