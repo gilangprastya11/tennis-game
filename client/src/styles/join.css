@@ -1,0 +1,53 @@
+/* join */
+.join {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  display: grid;
+  gap: 16px;
+}
+.join > .link {
+  justify-self: center;
+}
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.choice {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 14px;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--mari);
+  box-shadow: 0 5px 0 var(--mari-d);
+  color: #3a2600;
+}
+.choice + .choice {
+  background: #8fdcd6;
+  box-shadow: 0 5px 0 #4ba39d;
+  color: var(--ink);
+}
+.choice:active {
+  translate: 0 4px;
+  box-shadow: 0 1px 0 var(--mari-d);
+}
+.choice b {
+  font-weight: 750;
+  line-height: 1.15;
+}
+.choice small {
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+.choice svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 4px;
+}

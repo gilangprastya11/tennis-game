@@ -1,0 +1,95 @@
+/* touch */
+.zone {
+  position: absolute;
+  bottom: 0;
+  top: 24%;
+  touch-action: none;
+  pointer-events: auto;
+}
+.zone.left {
+  left: 0;
+  width: 42%;
+}
+.zone.right {
+  right: 0;
+  width: 58%;
+}
+.zone.right > span {
+  position: absolute;
+  right: calc(20px + var(--safe-r));
+  bottom: calc(86px + var(--safe-b));
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #0b3a48b8;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.knob {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  margin: -56px;
+  border-radius: 50%;
+  background: #ffffff38;
+  border: 3px solid #ffffffa6;
+  opacity: 0;
+  transition: opacity 0.1s;
+  pointer-events: none;
+}
+.knob.on {
+  opacity: 1;
+}
+.knob i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px;
+  border-radius: 50%;
+  background: #fff;
+}
+.flick {
+  position: absolute;
+  width: 92px;
+  height: 12px;
+  margin-top: -6px;
+  transform-origin: 0 50%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #fff0, #fff);
+  animation: flick 0.35s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes flick {
+  from {
+    scale: 0.3 1;
+  }
+  to {
+    scale: 1.5 1;
+    opacity: 0;
+  }
+}
+.arms {
+  position: absolute;
+  right: calc(14px + var(--safe-r));
+  bottom: calc(16px + var(--safe-b));
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+.arms button {
+  min-width: 74px;
+  min-height: 56px;
+  border-radius: 16px;
+  background: var(--foam);
+  font-weight: 750;
+  box-shadow: 0 4px 0 #0b2f3c80;
+}
+.arms [aria-pressed='true'] {
+  background: var(--mari);
+  color: #3a2600;
+  translate: 0 3px;
+  box-shadow: 0 1px 0 #0b2f3c80;
+}

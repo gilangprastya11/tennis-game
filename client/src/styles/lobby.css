@@ -1,0 +1,258 @@
+/* lobby */
+.lobby {
+  position: absolute;
+  inset: 0;
+  pointer-events: none !important;
+}
+.lobby > * {
+  pointer-events: auto;
+}
+.board {
+  position: absolute;
+  left: 50%;
+  top: calc(18px + var(--safe-t));
+  translate: -50%;
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  padding: 18px 20px 16px 28px;
+  border-radius: 24px;
+  background: var(--sea);
+  color: #fff;
+}
+.how {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.how p {
+  font-size: 1.15rem;
+}
+.how strong {
+  font-weight: 800;
+}
+.board .link {
+  font-size: 0.95rem;
+  padding: 2px 0;
+}
+.qr {
+  width: clamp(112px, 15vh, 168px);
+  aspect-ratio: 1;
+  padding: 11px;
+  border-radius: 14px;
+  background: #fff;
+}
+.qr svg {
+  width: 100%;
+  height: 100%;
+  stroke: revert-layer;
+  stroke-width: 1;
+  stroke-linecap: butt;
+}
+.qr svg path {
+  stroke-width: 1;
+}
+.team {
+  position: absolute;
+  top: calc(18px + var(--safe-t));
+  width: min(230px, 19vw);
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--foam);
+}
+.team.t0 {
+  left: calc(16px + var(--safe-l));
+}
+.team.t1 {
+  right: calc(16px + var(--safe-r));
+  top: calc(70px + var(--safe-t));
+}
+.team h3 {
+  padding: 5px 12px 7px;
+  border-radius: 10px;
+  background: var(--mari);
+  color: #3a2600;
+}
+.team.t1 h3 {
+  background: var(--vio);
+  color: #fff;
+}
+.team ul {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.team li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  min-height: 38px;
+}
+.team li span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team li .face {
+  width: 34px;
+  height: 34px;
+}
+.team li i {
+  color: #55808a;
+}
+.team li i svg {
+  width: 19px;
+  height: 19px;
+}
+.team li .ibtn {
+  width: 30px;
+  height: 30px;
+  background: var(--shell);
+}
+.team li .ibtn svg {
+  width: 17px;
+}
+.team .away {
+  opacity: 0.45;
+}
+.team .empty {
+  color: #46707b;
+  font-weight: 500;
+}
+.team .you span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--lagoon);
+  text-underline-offset: 4px;
+}
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: calc(16px + var(--safe-b));
+  translate: -50%;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 24px;
+  background: var(--foam);
+}
+.settings {
+  display: flex;
+  gap: 20px;
+}
+.seg {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.seg legend {
+  font-size: 0.9rem;
+  font-weight: 650;
+  padding: 0 0 5px 4px;
+  color: #2e5a66;
+}
+.seg div {
+  display: flex;
+  background: var(--shell);
+  border-radius: 12px;
+  padding: 3px;
+}
+.seg button {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.seg [aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.seg:disabled button {
+  cursor: default;
+}
+.place > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 3px 12px 3px 3px;
+  border-radius: 12px;
+  background: var(--shell);
+}
+.place img {
+  width: 62px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.place b {
+  font-weight: 650;
+}
+.launch {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 210px;
+}
+.start {
+  font-size: 1.35rem;
+  padding-inline: 34px;
+  min-height: 58px;
+}
+.note {
+  font-size: 0.9rem;
+  text-align: center;
+  color: #2e5a66;
+  display: grid;
+  justify-items: center;
+}
+.note .link {
+  padding: 1px 4px;
+}
+.wait {
+  font-weight: 650;
+  text-align: center;
+}
+.mine {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--safe-b));
+  translate: -50%;
+  width: min(420px, calc(100% - 24px));
+  display: grid;
+  gap: 14px;
+}
+.mine .me {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.mine.t0 .xl {
+  background: var(--mari);
+}
+.mine.t1 .xl {
+  background: var(--vio);
+}
+.mine .chars {
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.mine .chars button {
+  border-radius: 11px;
+  padding: 0;
+  border-width: 2px;
+}
+body[data-device='pad'] .mine {
+  bottom: auto;
+  top: 50%;
+  translate: -50% -50%;
+}
+body[data-device='pad'] .mine .chars {
+  grid-template-columns: repeat(4, 1fr);
+}

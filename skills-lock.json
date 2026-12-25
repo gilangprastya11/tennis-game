@@ -1,0 +1,29 @@
+{
+  "skills": {
+    "blender-character-rigging": {
+      "commit": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+      "computedHash": "e17e21d885ab951ce34830969d59ec458d9eb1c30be5aeedd3101b50ad40a1c0",
+      "installMode": "copy",
+      "skillPath": "skills/blender-character-rigging/SKILL.md",
+      "source": "EL4CTEO/blender-skills",
+      "sourceType": "github"
+    },
+    "threejs-animation": {
+      "commit": "5cfa51613fe0182dcca3a9369eb87ea51c4918a0",
+      "computedHash": "efeaa90c607c2a959f0d71db33732fb6de18385a140cb65dfb26e39133eb2a6e",
+      "installMode": "copy",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "source": "cesartevisual/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-procedural-animation": {
+      "commit": "9384ecd3073733427b21748eb07d10b288142392",
+      "computedHash": "b51efcd171f97260e8afdb310d569205391197d76ec863989d355a60ce3992a8",
+      "installMode": "copy",
+      "skillPath": "skills/threejs-procedural-animation/SKILL.md",
+      "source": "scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

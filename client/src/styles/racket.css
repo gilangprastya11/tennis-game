@@ -1,0 +1,151 @@
+/* phone as racket */
+body[data-device='pad'] {
+  background: var(--court);
+}
+.pad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 calc(50% - 3px), #ffffff59 0 calc(50% + 3px), #0000 0), var(--court);
+  color: #fff;
+}
+.padtop {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l));
+  background: var(--mari);
+  color: #3a2600;
+}
+.pad.t1 .padtop {
+  background: var(--vio);
+  color: #fff;
+}
+.padtop > b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+}
+.padscore {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  background: var(--foam);
+  border-radius: 12px;
+  padding: 5px 7px 6px;
+}
+.padscore .pts {
+  font-size: 1.12rem;
+}
+.padscore .games {
+  font-size: 1.25rem;
+  gap: 6px;
+}
+.padscore .games i {
+  width: 8px;
+  height: 3px;
+}
+.padstate {
+  position: absolute;
+  top: calc(86px + var(--safe-t));
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-wrap: balance;
+}
+.pad.serve .padstate {
+  font: 400 1.7rem/1.15 var(--display);
+}
+.pad .zone {
+  top: calc(68px + var(--safe-t));
+}
+.pad .zone.left {
+  border-right: 3px solid #ffffff59;
+}
+.pad .zone.left::after {
+  content: 'Steer';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 47%;
+  text-align: center;
+  font-weight: 650;
+  opacity: 0.8;
+  pointer-events: none;
+}
+.pad .zone.right > span {
+  left: 0;
+  right: 0;
+  bottom: 47%;
+  background: none;
+  text-align: center;
+  font-size: 1rem;
+  padding: 0 22px;
+  text-wrap: balance;
+}
+.pad .arms {
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+}
+.pad .arms button {
+  flex: 1;
+  color: var(--ink);
+}
+.pad .motion {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: calc(92px + var(--safe-b));
+  translate: -50%;
+  min-height: 46px;
+  font-size: 1rem;
+}
+.pad .motion:active {
+  translate: -50% 4px;
+}
+.motion[aria-pressed='true'] {
+  --bg: var(--mari);
+  --edge: var(--mari-d);
+}
+.say {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 24%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+.say.on {
+  opacity: 1;
+}
+.say strong {
+  font: 400 2.5rem/1 var(--display);
+}
+.say span {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.pad .pop {
+  bottom: 34%;
+  z-index: 1;
+}
+.cheerbtn {
+  position: absolute;
+  inset: 34% 12% auto;
+  min-height: 160px;
+  font: 400 2.6rem/1 var(--display);
+  border-radius: 30px;
+}

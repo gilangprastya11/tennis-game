@@ -1,0 +1,142 @@
+/* results */
+.results {
+  position: absolute;
+  right: calc(28px + var(--safe-r));
+  top: 50%;
+  translate: 0 -50%;
+  width: min(520px, 46%);
+  max-height: calc(100% - 120px);
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+}
+.results h2 {
+  font-size: 2.5rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  text-align: left;
+  font-weight: 650;
+}
+thead th {
+  font-size: 0.88rem;
+  color: #2e5a66;
+  padding: 4px 6px;
+}
+thead th:not(:first-child),
+td {
+  text-align: right;
+}
+td {
+  padding: 5px 6px;
+  font-weight: 600;
+}
+td:nth-child(2) {
+  font: 400 1.3rem/1 var(--display);
+}
+tbody th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px;
+}
+tbody .face {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--mari);
+}
+tbody .t1 .face {
+  border-color: var(--vio);
+}
+tr.you {
+  background: var(--shell);
+}
+tr.you th {
+  border-radius: 10px 0 0 10px;
+}
+tr.you td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+.stack {
+  display: grid;
+  gap: 12px;
+}
+.stack.row {
+  display: flex;
+  margin: 4px 0 5px;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: none;
+  width: min(460px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  color: inherit;
+}
+dialog::backdrop {
+  background: #0b2f3ca6;
+}
+dialog .sheet,
+dialog form {
+  display: grid;
+  gap: 16px;
+}
+.help {
+  display: grid;
+  gap: 10px;
+}
+.help ul {
+  display: grid;
+  gap: 7px;
+}
+kbd {
+  font: 700 0.92rem var(--body);
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--shell);
+}
+#toast,
+.offline {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  translate: -50%;
+  max-width: min(520px, calc(100% - 24px));
+  padding: 11px 18px;
+  border-radius: 13px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+#toast {
+  width: max-content;
+  bottom: calc(30px + var(--safe-b));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+  pointer-events: none;
+}
+body[data-screen='match'] #toast {
+  bottom: auto;
+  top: calc(84px + var(--safe-t));
+  max-width: min(640px, calc(100% - 24px));
+}
+#toast.on {
+  opacity: 1;
+  visibility: visible;
+}
+.offline {
+  top: 50%;
+  background: var(--clay);
+}

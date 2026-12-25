@@ -1,0 +1,106 @@
+/* home */
+.home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(5.5vh + var(--safe-t)) 20px calc(5.5vh + var(--safe-b));
+  pointer-events: none !important;
+  text-align: center;
+}
+.home > * {
+  pointer-events: auto;
+}
+.home header {
+  margin-bottom: auto;
+}
+h1 {
+  font-size: clamp(3.3rem, 10.5vw, 8.6rem);
+  color: #fff;
+  -webkit-text-stroke: 0.1em var(--sea);
+  paint-order: stroke fill;
+  letter-spacing: -0.01em;
+  filter: drop-shadow(0 0.055em 0 var(--sea));
+}
+.home header p {
+  display: block;
+  width: fit-content;
+  max-width: min(34em, 100%);
+  margin: calc(clamp(3.3rem, 10.5vw, 8.6rem) * 0.2) auto 0;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: var(--sea);
+  color: #fff;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.joinrow {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+  padding: 14px;
+  background: var(--sea);
+  border-radius: 22px;
+}
+.joinrow .btn {
+  font-size: 1.35rem;
+  padding-inline: 30px;
+}
+.pinbox {
+  position: relative;
+  display: block;
+  cursor: text;
+}
+.pinbox input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+.plates.big {
+  font-size: clamp(2.1rem, 9vw, 3rem);
+}
+.plates.big b {
+  box-shadow: 0 0.06em 0 #05222c;
+}
+.pinbox.focus .cur::after {
+  content: '';
+  position: absolute;
+  left: 44%;
+  top: 32%;
+  width: 4px;
+  height: 46%;
+  background: var(--lagoon);
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.pinbox b:nth-child(4) {
+  margin-left: 0.16em;
+}
+.no {
+  animation: no 0.35s;
+}
+@keyframes no {
+  20%,
+  60% {
+    translate: -8px;
+  }
+  40%,
+  80% {
+    translate: 8px;
+  }
+}
+.homealt {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}

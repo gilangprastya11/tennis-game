@@ -1,0 +1,245 @@
+@media (max-width: 1420px) {
+  .dock .settings {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 8px 18px;
+  }
+}
+@media (max-width: 1020px) and (min-width: 721px) {
+  .hud .top {
+    grid-template-columns: auto 1fr auto;
+  }
+  .score {
+    justify-self: center;
+  }
+}
+@media (max-width: 720px) {
+  .home {
+    padding-inline: 14px;
+    padding-top: calc(76px + var(--safe-t));
+  }
+  .joinrow {
+    gap: 10px;
+    padding: 12px;
+  }
+  .joinrow .btn {
+    padding-inline: 18px;
+  }
+  .plates.big {
+    font-size: min(9.2vw, 2.4rem);
+  }
+  .lobby {
+    overflow-y: auto;
+    pointer-events: auto !important;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 10px;
+    padding: calc(66px + var(--safe-t)) 12px calc(14px + var(--safe-b));
+  }
+  .board,
+  .team,
+  .dock {
+    position: static;
+    translate: none;
+    width: auto;
+  }
+  .board {
+    grid-column: 1 / -1;
+    padding: 16px;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .board .huge {
+    font-size: min(11vw, 3rem);
+  }
+  .qr {
+    width: 104px;
+  }
+  .dock {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+  }
+  .settings,
+  .dock .settings {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .seg button {
+    flex: 1;
+  }
+  .launch {
+    min-width: 0;
+  }
+  .solo {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .solo .btn.go {
+    min-width: 0;
+    flex: 1;
+  }
+  .editor {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+  }
+  .editor .sheet {
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 10px;
+    padding: calc(8px + var(--safe-t)) 12px calc(8px + var(--safe-b));
+  }
+  .panel {
+    padding: 0 0 5px;
+    gap: 8px;
+  }
+  .panel h2 {
+    display: none;
+  }
+  .panel {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .hud .top {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
+  .hud .score {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    gap: 7px;
+    padding: 5px 7px;
+  }
+  .side {
+    min-width: 0;
+  }
+  .hud .names {
+    display: none;
+  }
+  .hud .faces .face {
+    width: 34px;
+    height: 34px;
+  }
+  .call {
+    top: 27%;
+  }
+  body[data-screen='match'] #toast {
+    top: calc(128px + var(--safe-t));
+  }
+  .results {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    top: auto;
+    bottom: calc(12px + var(--safe-b));
+    translate: none;
+    max-height: 60%;
+  }
+  body[data-device='pad'] .results {
+    top: 50%;
+    bottom: auto;
+    translate: 0 -50%;
+    max-height: 80%;
+  }
+}
+@media (max-height: 520px) {
+  .editor .sheet {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: none;
+    height: 100dvh;
+    padding: 8px 12px;
+    border-radius: 0;
+  }
+  .editor {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+  .panel {
+    gap: 6px;
+  }
+  .panel h2 {
+    display: none;
+  }
+  .panel {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .panel .btn {
+    min-height: 42px;
+    padding-block: 6px;
+  }
+  .home {
+    padding-block: 12px;
+  }
+  h1 {
+    font-size: 3.4rem;
+  }
+  .home header p {
+    margin-top: 14px;
+  }
+  .homealt {
+    margin-top: 10px;
+  }
+  .join {
+    width: min(680px, calc(100% - 24px));
+  }
+  .join .chars {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .hud .top {
+    inset-block-start: 6px;
+  }
+  .score {
+    padding: 3px 8px;
+  }
+  .faces .face {
+    width: 32px;
+    height: 32px;
+  }
+  .plates.huge {
+    font-size: 2.3rem;
+  }
+  .zone {
+    top: 60px;
+  }
+  .hint {
+    bottom: auto;
+    top: 66px;
+  }
+  .padstate {
+    top: 66px;
+  }
+  .pad .zone.right > span {
+    bottom: 40%;
+  }
+  .pad .motion {
+    bottom: 18px;
+  }
+  .pad .arms {
+    left: auto;
+  }
+  .pad .arms button {
+    flex: none;
+  }
+  .pop {
+    bottom: 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

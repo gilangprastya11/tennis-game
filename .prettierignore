@@ -1,0 +1,5 @@
+dist
+client/public
+client/src/sounds.json
+tools
+.claude
