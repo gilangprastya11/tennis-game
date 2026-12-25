@@ -1,0 +1,179 @@
+/* Every button, switch and text field. One yellow .go button per screen: the thing most people came to do. */
+.btn {
+  --bg: var(--tint);
+  --over: var(--tint-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--control);
+  padding: 0 15px;
+  border-radius: var(--round);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 0.93rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    scale 0.08s;
+}
+.btn svg {
+  width: 17px;
+  height: 17px;
+}
+.btn:hover {
+  background: var(--over);
+}
+.btn:active,
+.ibtn:active {
+  scale: 0.97;
+}
+.btn.go {
+  --bg: var(--mari);
+  --over: #ffc646;
+  color: var(--mari-ink);
+}
+.btn.dark {
+  --bg: var(--ink);
+  --over: #174757;
+  color: #fff;
+}
+.btn.glass {
+  --bg: #ffffff1c;
+  --over: #ffffff30;
+  color: #fff;
+}
+.btn.bare {
+  --bg: transparent;
+  --over: var(--tint);
+}
+.btn.small {
+  min-height: calc(var(--control) - 8px);
+  padding: 0 11px;
+  font-size: 0.87rem;
+}
+
+/* a square button with only a picture */
+.ibtn {
+  width: var(--control);
+  height: var(--control);
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--round);
+  background: var(--foam);
+  color: var(--ink);
+  transition:
+    background 0.12s,
+    scale 0.08s;
+}
+.ibtn:hover {
+  background: var(--tint-2);
+}
+.ibtn.bare {
+  background: none;
+}
+.ibtn.bare:hover {
+  background: var(--tint);
+}
+.ibtn .off,
+.ibtn.muted .on {
+  display: none;
+}
+.ibtn.muted .off {
+  display: inline;
+}
+.corner {
+  position: fixed;
+  z-index: 4;
+  right: calc(12px + var(--safe-r));
+  top: calc(12px + var(--safe-t));
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 6px;
+}
+
+/* a switch with a few choices side by side */
+.seg {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.seg legend {
+  padding: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mute);
+}
+.seg div,
+.tabs {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--round);
+  background: var(--tint-2);
+}
+.seg div button,
+.tabs button {
+  flex: 1;
+  min-height: calc(var(--control) - 8px);
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 0.89rem;
+  font-weight: 600;
+  color: var(--mute);
+  white-space: nowrap;
+}
+.seg div button:enabled:hover,
+.tabs button:hover {
+  color: var(--ink);
+}
+.seg [aria-pressed='true'],
+.tabs [aria-selected='true'] {
+  background: #fff;
+  color: var(--ink) !important;
+  font-weight: 700;
+  box-shadow: 0 1px 3px #0b2f3c33;
+}
+.seg:disabled button {
+  cursor: default;
+}
+
+.text {
+  width: 100%;
+  min-height: calc(var(--control) + 4px);
+  padding: 0 13px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--round);
+  background: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.text::placeholder {
+  color: #5f7b84;
+  font-weight: 500;
+}
+.text:focus {
+  outline: 0;
+  border-color: var(--ink);
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+.row.even > * {
+  flex: 1;
+}
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 650 0.82rem/1.4 var(--body);
+  text-align: center;
+}

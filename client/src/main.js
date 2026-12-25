@@ -2,9 +2,13 @@
 import '@fontsource/bagel-fat-one/400.css';
 import '@fontsource-variable/bricolage-grotesque/index.css';
 import './styles/base.css';
+import './styles/buttons.css';
+import './styles/windows.css';
+import './styles/pickers.css';
 import './styles/editor.css';
 import './styles/home.css';
 import './styles/join.css';
+import './styles/solo.css';
 import './styles/lobby.css';
 import './styles/match.css';
 import './styles/camera.css';

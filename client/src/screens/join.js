@@ -1,7 +1,7 @@
 // Joining a room with a PIN.
 import { S, fmt, prefs, touch } from '../app/state.js';
 import { h } from '../app/dom.js';
-import { $, corner, icon, plates, show, toast } from '../app/widgets.js';
+import { btn, corner, hideToast, icon, show, toast } from '../app/widgets.js';
 import { unlockAudio } from '../sound/audio.js';
 import { net } from '../app/session.js';
 import { charPicker } from './pickers.js';
@@ -19,7 +19,7 @@ export function joinForm(pin) {
     autocomplete: 'nickname',
     enterKeyHint: 'done',
   });
-  $('#toast').classList.remove('on');
+  hideToast();
   const go = (device) => {
     const n = name.value.trim();
     if (!n) {
@@ -58,14 +58,19 @@ export function joinForm(pin) {
           else name.blur();
         },
       },
-      h('div.sheethead', null, h('h2', null, 'Join room'), plates(fmt(pin), 'small')),
+      h(
+        'div.sheethead',
+        null,
+        h('h2', null, 'Join room'),
+        h('span.pincode', { 'aria-label': `PIN ${fmt(pin)}` }, fmt(pin)),
+      ),
       name,
       charPicker(char, (c) => {
         char = c;
         auto = false;
       }),
       touch ? h('div.choices', null, pad, full) : h('button.btn.go', { type: 'submit' }, 'Join the match'),
-      h('button.link', { type: 'button', onclick: home }, 'Use a different PIN'),
+      btn('Use a different PIN', home, 'bare small'),
     ),
     corner(),
   );

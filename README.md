@@ -1,4 +1,4 @@
-# Dermaga Open
+# Tennis Yuk
 
 3D tennis in the browser. One person hosts, everyone else joins with a 6-digit PIN or QR code. Up to 12 people; bots fill empty places.
 

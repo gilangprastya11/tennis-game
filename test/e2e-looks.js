@@ -47,6 +47,8 @@ const DESK = { viewport: { width: 1280, height: 720 } },
 
 async function practice() {
   const p = await open('solo', DESK);
+  let sockets = 0;
+  p.on('websocket', () => sockets++);
   await p.waitForSelector('body.ready');
   await p.click('text=Play against bots');
   assert.equal(await p.textContent('.solo .seg [aria-pressed=true]'), 'Medium', 'bots start on Medium');
@@ -76,18 +78,57 @@ async function practice() {
   await snap(p, '32-solo');
   await p.click('.solo .btn.go');
   await p.waitForFunction(() => window.__game?.S.screen === 'match' && window.__game.view?.snaps.length > 5);
-  const r = room(await pinOf(p)),
-    me = [...r.people.values()][0];
+  const r = await p.evaluate(() => window.__game.S.room);
   assert.equal(r.cfg.level, 'medium');
   assert.equal(r.cfg.venue, 'rooftop');
-  assert.equal(me.char, own);
+  assert.equal(r.people[0].char, own);
+  assert.equal(sockets, 0, 'no room on the server');
+  assert.equal(await p.locator('.hud .pin').count(), 0, 'no PIN on screen');
   assert.equal(await p.evaluate(() => window.__game.view.chars.get(window.__game.S.you).char), own);
   await wait(2500);
   await snap(p, '33-solo-match');
-  await p.goto(`${url}/?pin=${await pinOf(p)}&debug`);
-  await p.waitForFunction(() => window.__game?.S.screen === 'match' && window.__game.view?.snaps.length > 5);
-  assert.equal(await p.evaluate(() => window.__game.world.venue), 'rooftop');
-  log('practice: own player, chosen court, medium bots, survives a reload');
+  // switching to another tab pauses the match, and coming back continues it
+  const tab = (hidden) =>
+    p.evaluate((v) => {
+      Object.defineProperty(document, 'hidden', { value: v, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      return window.__game.net.practice.room.match.t;
+    }, hidden);
+  const left = await tab(true);
+  await wait(1500);
+  const back = await tab(false);
+  assert.ok(back - left < 0.1, 'the match waits while you are away');
+  await wait(700);
+  const behind = await p.evaluate(() => window.__game.net.practice.room.match.t - window.__game.view.rt);
+  assert.ok(behind > -0.05 && behind < 0.3, `the picture is ${behind} s behind after coming back`);
+  // jump to the last point, then look at the choices afterwards
+  const finish = () =>
+    p.evaluate(() => {
+      const m = window.__game.net.practice.room.match;
+      m.games = [1, 0];
+      m.points = [3, 0];
+      m._endPoint(0, 'winner', m.onCourt()[0]);
+    });
+  await finish();
+  await p.waitForSelector('.results', { timeout: 15000 });
+  assert.equal(await p.locator('text=Back to lobby').count(), 0, 'practice has no lobby');
+  await wait(1200);
+  await snap(p, '34-solo-results');
+  await p.click('text=Play again');
+  await p.waitForFunction(() => window.__game.S.screen === 'match' && window.__game.S.phase === 'serve', null, {
+    timeout: 15000,
+  });
+  await finish();
+  await p.waitForSelector('.results', { timeout: 15000 });
+  await p.click('text=Change settings');
+  await p.waitForSelector('form.solo');
+  await p.click('.solo .btn.go');
+  await p.waitForSelector('.hud .score');
+  await p.click('.corner [title=Menu]');
+  await p.click('text=End match');
+  await p.waitForSelector('.home');
+  assert.equal(sockets, 0, 'still no room on the server');
+  log('practice: own player, chosen court, medium bots, rematch and settings, never a room');
   await p.context().close();
 }
 async function together() {

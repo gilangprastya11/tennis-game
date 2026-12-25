@@ -1,15 +1,17 @@
 // The room before a match: PIN, QR code, teams and settings.
 import { VENUES } from '../../../shared/venues.js';
 import QRCode from 'qrcode';
-import { S, TEAMS, fmt, hosting, me, prefs, touch } from '../app/state.js';
+import { GAME, S, TEAMS, fmt, hosting, me, prefs, touch } from '../app/state.js';
 import { net } from '../app/session.js';
 import { ensureWorld, view } from '../app/stage.js';
 import { face, h } from '../app/dom.js';
-import { $, corner, dialog, ibtn, icon, plates, seg, show, toast } from '../app/widgets.js';
+import { $, btn, corner, dialog, ibtn, icon, logo, seg, show, toast } from '../app/widgets.js';
 import { LEVEL, PACE, charPicker, thumb, venuePicker } from './pickers.js';
 import { unlockAudio } from '../sound/audio.js';
 import { menu } from './menu.js';
 import { joinIn } from './join-in.js';
+
+const canShare = touch && !!navigator.share;
 
 function joinUrl() {
   const i = S.info,
@@ -69,13 +71,15 @@ export function lobby() {
                 html: icon[p.device === 'pad' ? 'phone' : 'screen'],
                 title: p.device === 'pad' ? 'Playing with a phone controller' : 'Playing on their own screen',
               }),
-              isHost && p.id !== S.you ? ibtn('x', `Remove ${p.name}`, () => net.send({ k: 'kick', id: p.id })) : null,
+              isHost && p.id !== S.you
+                ? ibtn('x', `Remove ${p.name}`, () => net.send({ k: 'kick', id: p.id }), 'bare')
+                : null,
             ),
           ),
         ps.some((p) => p.team === t) ? null : h('li.empty', null, 'Bots will play'),
       ),
       mine.plays && mine.team !== t
-        ? h('button.link', { type: 'button', onclick: () => net.send({ k: 'me', team: t }) }, 'Switch to this side')
+        ? btn('Switch to this side', () => net.send({ k: 'me', team: t }), 'quiet small', 'swap')
         : null,
     );
   const place = h(
@@ -130,16 +134,13 @@ export function lobby() {
     seg('Bots', LEVEL, c.level, (v) => cfg({ level: v }), !isHost),
   );
   const start = isHost
-    ? h(
-        'button.btn.go.start',
-        {
-          type: 'button',
-          onclick: () => {
-            unlockAudio();
-            net.send({ k: 'start' });
-          },
-        },
+    ? btn(
         'Start match',
+        () => {
+          unlockAudio();
+          net.send({ k: 'start' });
+        },
+        'go start',
       )
     : h('p.wait', null, 'You\u2019re in! The match begins when the host starts it.');
   if (mine.plays && !isHost) {
@@ -164,11 +165,7 @@ export function lobby() {
           },
           mine.team,
         ),
-        h(
-          'button.btn.quiet',
-          { type: 'button', onclick: () => net.send({ k: 'me', team: 1 - mine.team }) },
-          `Move to ${TEAMS[1 - mine.team]}`,
-        ),
+        btn(`Move to ${TEAMS[1 - mine.team]}`, () => net.send({ k: 'me', team: 1 - mine.team }), 'quiet', 'swap'),
         start,
       ),
       corner(ibtn('menu', 'Menu', menu)),
@@ -187,7 +184,7 @@ export function lobby() {
   const n = ps.length,
     need = c.doubles ? 4 : 2,
     note = !n
-      ? 'No players yet. Start now to watch the bots play.'
+      ? 'Nobody is playing yet. Start now to watch the bots.'
       : n < need
         ? `${need - n} ${need - n === 1 ? 'spot goes' : 'spots go'} to bots`
         : n > need
@@ -198,34 +195,34 @@ export function lobby() {
     h(
       'div.lobby',
       null,
+      logo(),
       h(
         'div.board',
         null,
+        qr,
         h(
           'div.how',
           null,
           h('p', null, 'Join at ', h('strong', null, url.short)),
-          plates(fmt(S.pin), 'huge'),
-          h(
-            'button.link',
-            {
-              type: 'button',
-              onclick: async () => {
-                try {
-                  if (touch && navigator.share) await navigator.share({ title: 'Dermaga Open', url: url.full });
-                  else {
-                    await navigator.clipboard.writeText(url.full);
-                    toast('Invite link copied');
-                  }
-                } catch {
-                  toast(url.full, 8000);
-                }
-              },
-            },
-            touch && navigator.share ? 'Share the invite link' : 'Copy the invite link',
-          ),
+          h('b.pincode', { 'aria-label': `PIN ${fmt(S.pin)}` }, fmt(S.pin)),
         ),
-        qr,
+        btn(
+          canShare ? 'Share link' : 'Copy link',
+          async () => {
+            try {
+              if (canShare) await navigator.share({ title: GAME, url: url.full });
+              else {
+                await navigator.clipboard.writeText(url.full);
+                toast('Invite link copied');
+              }
+            } catch {
+              toast(url.full, 8000);
+            }
+          },
+          'glass',
+          canShare ? 'share' : 'copy',
+          { title: 'Invite link', 'aria-label': canShare ? 'Share the invite link' : 'Copy the invite link' },
+        ),
       ),
       column(0),
       column(1),
@@ -236,23 +233,17 @@ export function lobby() {
         h(
           'div.launch',
           null,
-          isHost && !mine.plays
-            ? h('button.btn.host.joinin', { type: 'button', onclick: joinIn }, 'Join as a player')
-            : null,
-          start,
           h(
-            'p.note',
+            'div.row',
             null,
-            isHost && !mine.plays ? h('strong', null, 'You\u2019re only watching on this screen') : null,
-            note,
-            isHost && mine.plays
-              ? h(
-                  'button.link',
-                  { type: 'button', onclick: () => net.send({ k: 'watch' }) },
-                  'Leave the court, just host',
-                )
-              : null,
+            !isHost
+              ? null
+              : mine.plays
+                ? btn('Stop playing, just host', () => net.send({ k: 'watch' }))
+                : btn('Join as a player', joinIn, 'dark joinin', 'plus'),
+            start,
           ),
+          h('p.note', null, isHost && !mine.plays && n ? `You\u2019re only watching. ${note}` : note),
         ),
       ),
     ),

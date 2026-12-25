@@ -15,9 +15,9 @@ body[data-device='pad'] {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) 10px calc(12px + var(--safe-l));
+  padding: calc(8px + var(--safe-t)) calc(10px + var(--safe-r)) 8px calc(10px + var(--safe-l));
   background: var(--mari);
-  color: #3a2600;
+  color: var(--mari-ink);
 }
 .pad.t1 .padtop {
   background: var(--vio);
@@ -28,7 +28,7 @@ body[data-device='pad'] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 .padscore {
   display: flex;
@@ -36,14 +36,14 @@ body[data-device='pad'] {
   gap: 8px;
   color: var(--ink);
   background: var(--foam);
-  border-radius: 12px;
-  padding: 5px 7px 6px;
+  border-radius: var(--round);
+  padding: 4px 6px;
 }
 .padscore .pts {
-  font-size: 1.12rem;
+  font-size: 0.95rem;
 }
 .padscore .games {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   gap: 6px;
 }
 .padscore .games i {
@@ -52,19 +52,19 @@ body[data-device='pad'] {
 }
 .padstate {
   position: absolute;
-  top: calc(86px + var(--safe-t));
+  top: calc(78px + var(--safe-t));
   left: 16px;
   right: 16px;
   text-align: center;
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 650;
+  font-size: 1.05rem;
   text-wrap: balance;
 }
 .pad.serve .padstate {
-  font: 400 1.7rem/1.15 var(--display);
+  font: 700 1.3rem/1.2 var(--body);
 }
 .pad .zone {
-  top: calc(68px + var(--safe-t));
+  top: calc(60px + var(--safe-t));
 }
 .pad .zone.left {
   border-right: 3px solid #ffffff59;
@@ -102,17 +102,12 @@ body[data-device='pad'] {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: calc(92px + var(--safe-b));
+  bottom: calc(76px + var(--safe-b));
   translate: -50%;
-  min-height: 46px;
-  font-size: 1rem;
-}
-.pad .motion:active {
-  translate: -50% 4px;
 }
 .motion[aria-pressed='true'] {
   --bg: var(--mari);
-  --edge: var(--mari-d);
+  --over: var(--mari);
 }
 .say {
   position: absolute;
@@ -132,11 +127,11 @@ body[data-device='pad'] {
   opacity: 1;
 }
 .say strong {
-  font: 400 2.5rem/1 var(--display);
+  font: 400 2.1rem/1 var(--display);
 }
 .say span {
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 650;
+  font-size: 1.05rem;
 }
 .pad .pop {
   bottom: 34%;
@@ -144,8 +139,8 @@ body[data-device='pad'] {
 }
 .cheerbtn {
   position: absolute;
-  inset: 34% 12% auto;
-  min-height: 160px;
-  font: 400 2.6rem/1 var(--display);
-  border-radius: 30px;
+  inset: 38% 18% auto;
+  min-height: 120px;
+  font: 400 1.9rem/1 var(--display);
+  border-radius: 20px;
 }

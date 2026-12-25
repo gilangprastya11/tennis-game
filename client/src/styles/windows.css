@@ -1,0 +1,125 @@
+/* Panels over the court, windows, the menu and short messages. */
+.sheet {
+  background: var(--foam);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--lift);
+}
+.sheethead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sheethead .ibtn {
+  margin: -6px -8px -6px 0;
+}
+dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  background: none;
+  width: min(400px, calc(100% - 24px));
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #0b2f3c8c;
+}
+dialog .sheet,
+dialog form {
+  display: grid;
+  gap: 14px;
+}
+dialog .sheet {
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.help {
+  display: grid;
+  gap: 10px;
+  font-size: 0.93rem;
+}
+.help dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 14px;
+  align-items: baseline;
+}
+.help dt {
+  font-weight: 700;
+}
+.help dd {
+  margin: 0;
+  color: var(--mute);
+}
+.items {
+  display: grid;
+  margin: 0 -8px -8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: calc(var(--control) + 2px);
+  padding: 0 10px;
+  border-radius: var(--round);
+  font-weight: 600;
+  text-align: left;
+}
+.item:hover {
+  background: var(--tint);
+}
+.item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--mute);
+}
+.item.warn,
+.item.warn svg {
+  color: #b03320;
+}
+#toast,
+.offline {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  translate: -50%;
+  max-width: min(460px, calc(100% - 24px));
+  padding: 9px 15px;
+  border-radius: var(--round);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
+#toast {
+  width: max-content;
+  bottom: calc(24px + var(--safe-b));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0.2s;
+  pointer-events: none;
+}
+body[data-screen='match'] #toast {
+  bottom: auto;
+  top: calc(68px + var(--safe-t));
+  max-width: min(560px, calc(100% - 24px));
+}
+#toast.on {
+  opacity: 1;
+  visibility: visible;
+}
+.offline {
+  top: 50%;
+  background: var(--clay);
+}

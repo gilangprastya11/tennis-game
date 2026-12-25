@@ -16,24 +16,24 @@
 }
 .zone.right > span {
   position: absolute;
-  right: calc(20px + var(--safe-r));
-  bottom: calc(86px + var(--safe-b));
-  padding: 6px 12px;
-  border-radius: 10px;
-  background: #0b3a48b8;
+  right: calc(14px + var(--safe-r));
+  bottom: calc(72px + var(--safe-b));
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #0b3a48a6;
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   font-weight: 600;
   pointer-events: none;
 }
 .knob {
   position: absolute;
-  width: 112px;
-  height: 112px;
-  margin: -56px;
+  width: 100px;
+  height: 100px;
+  margin: -50px;
   border-radius: 50%;
   background: #ffffff38;
-  border: 3px solid #ffffffa6;
+  border: 2px solid #ffffffa6;
   opacity: 0;
   transition: opacity 0.1s;
   pointer-events: none;
@@ -45,9 +45,9 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 54px;
-  height: 54px;
-  margin: -27px;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
   border-radius: 50%;
   background: #fff;
 }
@@ -73,23 +73,21 @@
 }
 .arms {
   position: absolute;
-  right: calc(14px + var(--safe-r));
-  bottom: calc(16px + var(--safe-b));
+  right: calc(12px + var(--safe-r));
+  bottom: calc(14px + var(--safe-b));
   display: flex;
-  gap: 8px;
+  gap: 6px;
   pointer-events: auto;
 }
 .arms button {
-  min-width: 74px;
-  min-height: 56px;
-  border-radius: 16px;
-  background: var(--foam);
-  font-weight: 750;
-  box-shadow: 0 4px 0 #0b2f3c80;
+  min-width: 64px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: #f8fcfceb;
+  font-weight: 650;
+  font-size: 0.93rem;
 }
 .arms [aria-pressed='true'] {
   background: var(--mari);
-  color: #3a2600;
-  translate: 0 3px;
-  box-shadow: 0 1px 0 #0b2f3c80;
+  color: var(--mari-ink);
 }

@@ -1,6 +1,6 @@
-# Dermaga Open: plan
+# Tennis Yuk: plan
 
-A 3D tennis party game for the browser. *Dermaga* is Indonesian for pier. One person hosts, everyone else joins with a PIN.
+A 3D tennis party game for the browser. *Yuk* is Indonesian for "come on, let's". One person hosts, everyone else joins with a PIN.
 
 ## Reference
 Threads post by @wttanjaya (hompa.id), tennis segment 0:00-0:05:

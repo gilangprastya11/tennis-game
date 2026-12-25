@@ -3,7 +3,8 @@ import { isAvatar, isLook } from '../../../shared/avatar.js';
 import { CHARACTERS } from '../../../shared/rules.js';
 import { VENUE_IDS } from '../../../shared/venues.js';
 
-export const TEAMS = ['Marigold', 'Violet'];
+export const GAME = 'Tennis Yuk';
+export const TEAMS = ['Orange', 'Purple'];
 export const touch = matchMedia('(pointer: coarse)').matches;
 export const S = {
   room: null,

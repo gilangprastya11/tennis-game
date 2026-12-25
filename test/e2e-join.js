@@ -105,8 +105,45 @@ async function phoneHost() {
   console.log('phone: joined mid-match and got touch controls');
 }
 
+/** Joining in the lobby: the player drops in and waves. No arm joint may spin round in a single frame. */
+async function welcomeWave() {
+  const p = await open('wave', DESK);
+  await p.click('text=Host a match');
+  await p.waitForSelector('.lobby');
+  await p.evaluate(() => {
+    const { S, net, view } = window.__game,
+      frame = view.frame.bind(view),
+      last = {};
+    window.__spin = 0;
+    window.__waved = 0;
+    view.frame = (dt) => {
+      frame(dt);
+      const c = view.chars.get(S.you);
+      if (!c) return;
+      window.__waved++;
+      for (const n of ['armR', 'foreR', 'handR', 'armL', 'foreL', 'handL']) {
+        const q = c.b[n].quaternion.toArray(),
+          same = last[n] ? Math.abs(q.reduce((sum, v, i) => sum + v * last[n][i], 0)) : 1;
+        if (window.__waved > 3 && dt < 0.04)
+          window.__spin = Math.max(window.__spin, (2 * Math.acos(Math.min(1, same)) * 180) / Math.PI);
+        last[n] = q;
+      }
+    };
+    net.send({ k: 'play', char: 'jambul' });
+  });
+  for (let i = 0; i < 12; i++) {
+    await p.waitForTimeout(120);
+    await snap(p, `wave-${String(i).padStart(2, '0')}`);
+  }
+  await p.waitForTimeout(1200);
+  const { spin, waved } = await p.evaluate(() => ({ spin: window.__spin, waved: window.__waved }));
+  assert.ok(waved > 60, `${waved} frames seen`);
+  assert.ok(spin < 35, `an arm turned ${spin.toFixed(0)} degrees in one frame`);
+  console.log(`lobby: the welcome wave is smooth, at most ${spin.toFixed(0)} degrees a frame`);
+}
+
 try {
-  await Promise.all([computerMidMatch(), phoneHost()]);
+  await Promise.all([computerMidMatch(), phoneHost(), welcomeWave()]);
   assert.deepEqual(errors, []);
   console.log('all good');
 } finally {

@@ -1,15 +1,21 @@
+/* Colours, text and the page itself. Buttons are in buttons.css, windows in windows.css. */
 :root {
   --sea: #0b3a48;
   --ink: #0b2f3c;
+  --mute: #47656f;
   --lagoon: #12a39c;
-  --foam: #f3fbfb;
-  --shell: #d6ecec;
+  --foam: #f8fcfc;
+  --tint: #e6f0f1;
+  --tint-2: #d8e7e8;
+  --line: #d3e3e4;
   --mari: #ffb81c;
-  --mari-d: #c98500;
+  --mari-ink: #3a2600;
   --vio: #7a5cf0;
-  --vio-d: #4f35bd;
   --clay: #d3503a;
   --court: #2f9a68;
+  --round: 10px;
+  --control: 38px;
+  --lift: 0 10px 30px #0b2f3c38;
   --display: 'Bagel Fat One', system-ui, sans-serif;
   --body: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --safe-t: env(safe-area-inset-top, 0px);
@@ -17,6 +23,12 @@
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
   --load: 0;
+}
+/* fingers need more room than a mouse */
+@media (pointer: coarse) {
+  :root {
+    --control: 44px;
+  }
 }
 * {
   box-sizing: border-box;
@@ -30,7 +42,7 @@ body {
   overscroll-behavior: none;
   background: var(--sea);
   color: var(--ink);
-  font: 500 16px/1.4 var(--body);
+  font: 500 15px/1.45 var(--body);
   -webkit-user-select: none;
   user-select: none;
 }
@@ -71,7 +83,7 @@ body:not(.ready):not(.no3d)[data-device='screen']::after {
   position: fixed;
   left: 0;
   bottom: 0;
-  height: 6px;
+  height: 4px;
   width: calc(var(--load) * 100%);
   background: var(--mari);
   transition: width 0.3s;
@@ -79,15 +91,15 @@ body:not(.ready):not(.no3d)[data-device='screen']::after {
 h1,
 h2,
 h3 {
-  font-family: var(--display);
-  font-weight: 400;
-  line-height: 1.02;
+  line-height: 1.2;
 }
 h2 {
-  font-size: 1.9rem;
+  font-size: 1.2rem;
+  font-weight: 750;
 }
 h3 {
-  font-size: 1.25rem;
+  font-size: 0.87rem;
+  font-weight: 650;
 }
 button,
 input {
@@ -97,6 +109,7 @@ input {
 button {
   cursor: pointer;
   border: 0;
+  padding: 0;
   background: none;
 }
 ul {
@@ -106,293 +119,78 @@ ul {
 img {
   display: block;
 }
+i {
+  font-style: normal;
+}
 :focus-visible {
-  outline: 3px solid var(--mari);
-  outline-offset: 3px;
-  border-radius: 8px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.board :focus-visible,
+.stage :focus-visible {
+  outline-color: var(--mari);
 }
 svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   display: block;
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.2;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* buttons press down onto their own edge */
-.btn {
-  --bg: var(--foam);
-  --edge: #a9cccd;
-  --fg: var(--ink);
-  min-height: 52px;
-  padding: 11px 24px 12px;
-  border-radius: 14px;
-  background: var(--bg);
-  color: var(--fg);
-  font-weight: 750;
-  font-size: 1.08rem;
-  box-shadow: 0 5px 0 var(--edge);
-  transition:
-    translate 0.07s,
-    box-shadow 0.07s;
+/* the name of the game, with a tennis ball for the dot on the i */
+.logo {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: #fff;
   white-space: nowrap;
+  -webkit-text-stroke: 0.13em var(--sea);
+  paint-order: stroke fill;
 }
-.btn:hover {
-  filter: brightness(1.04);
+.logo span {
+  position: relative;
 }
-.btn:active {
-  translate: 0 4px;
-  box-shadow: 0 1px 0 var(--edge);
-}
-.btn.go {
-  --bg: var(--mari);
-  --edge: var(--mari-d);
-  --fg: #3a2600;
-}
-.btn.host {
-  --bg: var(--clay);
-  --edge: #932f1e;
-  --fg: #fff;
-}
-.btn.warn {
-  --fg: #a52d1a;
-}
-.link {
-  padding: 6px 4px;
-  font-weight: 650;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-}
-.link:hover {
-  text-decoration-color: currentColor;
-}
-.ibtn {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--foam);
-  color: var(--ink);
-}
-.ibtn .off,
-.ibtn.muted .on {
-  display: none;
-}
-.ibtn.muted .off {
-  display: inline;
-}
-.corner {
-  position: fixed;
-  z-index: 4;
-  right: calc(14px + var(--safe-r));
-  top: calc(14px + var(--safe-t));
-  display: flex;
-  flex-direction: row-reverse;
-  gap: 8px;
+.logo span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.79em;
+  width: 0.25em;
+  height: 0.25em;
+  translate: -50%;
+  border-radius: 50%;
+  background: #dcf53a;
+  box-shadow: 0 0 0 0.065em var(--sea);
 }
 
-/* number plates from a courtside scoreboard: used for the PIN and the score */
+/* the points on the score bar */
 .plates {
   display: inline-flex;
-  gap: 0.1em;
-  font: 400 1.6rem/1 var(--display);
+  gap: 2px;
+  font: 400 1.1rem/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .plates b {
-  position: relative;
-  min-width: 1.02em;
-  height: 1.36em;
-  padding: 0.22em 0.1em 0;
+  min-width: 1.15em;
+  padding: 0.22em 0.12em;
   text-align: center;
   font-weight: 400;
-  background: linear-gradient(#fff 50%, #e6f1f1 50%);
-  color: var(--ink);
-  border-radius: 0.16em;
-  box-shadow: 0 0.06em 0 #8fb4b8;
+  border-radius: 6px;
 }
-.plates b::before {
-  content: '';
-  position: absolute;
-  left: 24%;
-  right: 24%;
-  top: 0.09em;
-  height: 0.1em;
-  background:
-    radial-gradient(circle, #56777f 60%, #0000 62%) left / 0.1em 0.1em no-repeat,
-    radial-gradient(circle, #56777f 60%, #0000 62%) right / 0.1em 0.1em no-repeat;
-}
-.plates .gap {
-  width: 0.22em;
-}
-.plates.small {
-  font-size: 1.25rem;
-}
-.plates.huge {
-  font-size: clamp(2.6rem, 6.2vw, 5rem);
-}
-
 .face {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  flex: none;
   border-radius: 50%;
-  background: #bfe3e2;
+  background: var(--tint-2);
   object-fit: cover;
 }
 .face.xl {
-  width: 92px;
-  height: 92px;
-}
-.sheet {
-  background: var(--foam);
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 7px 0 #0b2f3c66;
-}
-.sheethead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.text {
-  width: 100%;
-  min-height: 54px;
-  padding: 0 16px;
-  border: 3px solid var(--shell);
-  border-radius: 14px;
-  background: #fff;
-  font-size: 1.15rem;
-  font-weight: 650;
-  -webkit-user-select: text;
-  user-select: text;
-}
-.text:focus {
-  outline: 0;
-  border-color: var(--lagoon);
-}
-.chars {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-.chars button {
-  padding: 3px;
-  border-radius: 16px;
-  border: 3px solid transparent;
-  background: var(--shell);
-}
-.chars .face {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 11px;
-  background: none;
-}
-.chars [aria-checked='true'] {
-  border-color: var(--ink);
-  background: var(--mari);
-}
-
-.looks {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-}
-.own {
-  display: flex;
-  gap: 10px;
-  align-items: stretch;
-}
-.own > button:first-child {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 12px 4px 4px;
-  border: 3px solid transparent;
-  border-radius: 16px;
-  background: var(--shell);
-  text-align: left;
-}
-.own [aria-pressed='true'] {
-  border-color: var(--ink) !important;
-  background: var(--mari) !important;
-}
-.own .face {
-  width: 52px;
-  height: 52px;
-  border-radius: 11px;
-  background: none;
-}
-.own .btn,
-.make {
-  min-height: 46px;
-  padding-block: 8px;
-  font-size: 1rem;
-  --bg: #fff;
-}
-.venues {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.venues button {
-  display: grid;
-  text-align: left;
-  padding: 3px 3px 9px;
-  border: 3px solid transparent;
-  border-radius: 16px;
-  background: var(--shell);
-}
-.venues img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 11px;
-  margin-bottom: 6px;
-}
-.venues b {
-  padding-inline: 8px;
-  line-height: 1.15;
-}
-.venues small {
-  padding-inline: 8px;
-  line-height: 1.25;
-}
-.venues [aria-checked='true'] {
-  border-color: var(--ink);
-  background: var(--mari);
-}
-.solo {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: min(860px, calc(100% - 24px));
-  max-height: calc(100% - 20px);
-  overflow: auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 24px;
-  align-items: start;
-}
-.solo > h2,
-.solo > .settings,
-.solo > .stack {
-  grid-column: 1 / -1;
-}
-.solo h3 {
-  margin-bottom: 8px;
-}
-.solo .stack {
-  margin: 0 0 5px;
-}
-.solo .btn.go {
-  min-width: 210px;
+  width: 56px;
+  height: 56px;
 }

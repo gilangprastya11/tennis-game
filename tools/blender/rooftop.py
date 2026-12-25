@@ -92,7 +92,7 @@ def near():
         # big sign beyond each baseline
         with b.at(0, q * 23.6, 0, 0 if q > 0 else math.pi):
             for x in (-3.9, -1.3, 1.3, 3.9): b.tube([(x, .2, 0), (x, .2, 3.2)], .07, mat(STEEL, 'paint'), 7); b.tube([(x, .2, 2.6), (x, .95, 0)], .05, mat(STEEL, 'paint'), 6)
-            sign_glow(b, 'DERMAGA OPEN', 1.18, AMBER, 3.35, 9.6, 1.9)
+            sign_glow(b, 'TENNIS YUK', 1.18, AMBER, 3.35, 9.6, 1.9)
         for y in (-13.0, 13.0): mast(b, q * 12.4, y)
         # planters between court and lounge
         for y0, y1 in ((4.6, 10.6), (-10.6, -4.6)):

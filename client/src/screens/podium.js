@@ -2,10 +2,11 @@
 import { S, TEAMS, hosting } from '../app/state.js';
 import { lobby } from './lobby.js';
 import { ensureWorld, view } from '../app/stage.js';
-import { corner, ibtn, show } from '../app/widgets.js';
+import { btn, corner, ibtn, show } from '../app/widgets.js';
 import { face, h } from '../app/dom.js';
 import { net } from '../app/session.js';
 import { menu } from './menu.js';
+import { soloAgain } from './solo.js';
 
 export function podium() {
   const r = S.result;
@@ -70,10 +71,10 @@ export function podium() {
       ),
       hosting()
         ? h(
-            'div.stack.row',
+            'div.row',
             null,
-            h('button.btn.go', { type: 'button', onclick: () => net.send({ k: 'start' }) }, 'Play again'),
-            h('button.btn.quiet', { type: 'button', onclick: () => net.send({ k: 'lobby' }) }, 'Back to lobby'),
+            btn('Play again', () => net.send({ k: 'start' }), 'go'),
+            S.solo ? btn('Change settings', soloAgain) : btn('Back to lobby', () => net.send({ k: 'lobby' })),
           )
         : h('p.wait', null, `Waiting for ${hostName}`),
     ),

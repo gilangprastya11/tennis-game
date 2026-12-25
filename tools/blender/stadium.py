@@ -59,7 +59,7 @@ def near():
         if k % 2 == 0: m = (inner[k] + inner[j]) / 2; b.box((m.x, m.y, cz + .10), (.34, .34, .14), mat('#fff0cf', 'glow'), ch=.03)
     for k in range(0, n, 4): p = loop(o - 1.2)[k]; flag(s, b, p.x, p.y, cz + .2, [GOLD, '#7a5cf0', '#f4f1e8', '#e2483a', TEAL][(k // 4) % 5])
     # sponsor boards along the wall
-    words = [('DERMAGA OPEN', NAVY, '#ffffff'), ('ES KELAPA', '#1f8a5a', '#fff3c9'), ('KOPI SMASH', '#a8322a', '#ffe7c0'), ('WARUNG DEUCE', '#e0a020', '#2a1c00'), ('TOKO BOLA', '#5a3fc0', '#ffffff')]
+    words = [('TENNIS YUK', NAVY, '#ffffff'), ('ES KELAPA', '#1f8a5a', '#fff3c9'), ('KOPI SMASH', '#a8322a', '#ffe7c0'), ('WARUNG DEUCE', '#e0a020', '#2a1c00'), ('TOKO BOLA', '#5a3fc0', '#ffffff')]
     for sd in (1, -1):
         for i, x in enumerate((-5.2, 0, 5.2)):
             w, c, t = words[1 + (i + 2 * (sd > 0)) % 4] if i != 1 else words[0]
@@ -72,8 +72,8 @@ def near():
         with b.at(0, sd * 34.2, 0, 0 if sd > 0 else math.pi):
             for x in (-3.2, 3.2): b.tube([(x, .5, top - 1.6), (x, .5, 14.4)], .14, mat(NAVY, 'paint'), 8)
             b.box((0, .2, 13.1), (9.4, .5, 3.5), mat(NAVY, 'paint'), ch=.08); b.box((0, -.08, 13.1), (8.8, .06, 2.95), mat('#12324a', 'paint'))
-            with b.at(0, -.13, 13.6): b.text('DERMAGA', 1.35, mat('#ffd76a', 'glow'), .03)
-            with b.at(0, -.13, 12.35): b.text('OPEN', 1.1, mat('#bfeaff', 'glow'), .03)
+            with b.at(0, -.13, 13.6): b.text('TENNIS', 1.35, mat('#ffd76a', 'glow'), .03)
+            with b.at(0, -.13, 12.35): b.text('YUK', 1.1, mat('#bfeaff', 'glow'), .03)
         for i in range(7): pot_plant(b, -7.8 + i * 2.6, sd * 20.7, 0, .9, '#f4f1e8')
         for y in (-5.2, 5.2): umbrella_table(b, sd * 11.2, y, 0, '#f4f1e8', GOLD if y > 0 else '#7a5cf0')
     courtside(b, bench='#d9d3c2', seat=NAVY, frame='#f4f1e8')

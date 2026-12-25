@@ -140,13 +140,14 @@ export const arms = {
     basis(_g2, d, loose).multiply(R.racketRest);
     this.racketQ.copy(_g2).slerp(_g1, w);
     // the left hand is free, or holds the racket `at` metres up from the right one
-    const on = A.on * w,
+    const wl = this.awL,
+      on = A.on * wl,
       left = _gg.fromArray(A.l);
     _hd.copy(R.grip).applyQuaternion(G[B.handR]).add(P[B.handR]).addScaledVector(d, at);
     left.lerp(_hd, A.on);
     _hd.copy(R.gripL).applyQuaternion(G[B.handL]).add(P[B.handL]);
-    left.lerpVectors(_hd, left, w);
-    this._armTo('L', left, on > 0.02 ? d : null, w, on);
+    left.lerpVectors(_hd, left, wl);
+    this._armTo('L', left, on > 0.02 ? d : null, wl, on);
   },
   /** Puts the palm of one hand on `goal`. d: direction of the handle it closes around. */
   _armTo(S, goal, d, w, on = 1) {
@@ -226,6 +227,11 @@ export const arms = {
     basis(_q, _a.subVectors(elbow, s), n).multiply(R.armRest[S]);
     G[ia].copy(_q);
     basis(_r, h, n).multiply(R.armRest[S]);
+    // a free hand turns on its wrist gently, also while the arm goes from raised to hanging
+    const bend = _s.copy(_r).invert().multiply(q),
+      eased = (this['wrist' + S] ??= Q().copy(bend));
+    eased.slerp(bend, d ? 1 : 1 - Math.exp(-14 * this.dt));
+    if (!d) q.copy(_r).multiply(eased);
     // the forearm takes half of the wrist's roll, as the two bones in it do
     const u1 = _c.set(0, 0, 1).applyQuaternion(_r),
       u2 = _e.set(0, 0, 1).applyQuaternion(q);

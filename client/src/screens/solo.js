@@ -1,17 +1,18 @@
 // Practice against bots.
-import { prefs } from '../app/state.js';
+import { S, prefs } from '../app/state.js';
+import { net } from '../app/session.js';
 import { h } from '../app/dom.js';
-import { corner, seg, show } from '../app/widgets.js';
+import { btn, corner, seg, show } from '../app/widgets.js';
 import { LEVEL, charPicker, venuePicker } from './pickers.js';
 import { unlockAudio } from '../sound/audio.js';
-import { home, host } from './home.js';
+import { home } from './home.js';
 import { syncVenue } from '../app/stage.js';
 
 /** Practice: pick a look, a court and how good the bots are. Medium unless you say otherwise. */
 export function solo() {
   let char = prefs.char;
   const cfg = { level: 'medium', doubles: false, venue: prefs.venue },
-    opts = h('div.settings'),
+    opts = h('div.row'),
     put = (o) => {
       Object.assign(cfg, o);
       draw();
@@ -38,35 +39,47 @@ export function solo() {
         onsubmit: (e) => {
           e.preventDefault();
           unlockAudio();
-          host({ char, cfg });
+          S.solo = true;
+          S.device = 'screen';
+          net.practise({ name: prefs.name || 'You', char, cfg });
         },
       },
       h('h2', null, 'Play against bots'),
       h(
-        'section',
+        'div.solobody',
         null,
-        h('h3', null, 'Your player'),
-        charPicker(char, (c) => {
-          char = prefs.char = c;
-        }),
+        h(
+          'section',
+          null,
+          h('h3', null, 'Your player'),
+          charPicker(char, (c) => {
+            char = prefs.char = c;
+          }),
+        ),
+        h(
+          'section',
+          null,
+          h('h3', null, 'Court'),
+          venuePicker(cfg.venue, (v) => {
+            cfg.venue = prefs.venue = v;
+            syncVenue();
+          }),
+        ),
       ),
       h(
-        'section',
+        'div.solofoot',
         null,
-        h('h3', null, 'Court'),
-        venuePicker(cfg.venue, (v) => {
-          cfg.venue = prefs.venue = v;
-          syncVenue();
-        }),
-      ),
-      opts,
-      h(
-        'div.stack.row',
-        null,
-        h('button.btn.go', { type: 'submit' }, 'Start match'),
-        h('button.btn.quiet', { type: 'button', onclick: home }, 'Back'),
+        opts,
+        h('div.row', null, btn('Back', home), h('button.btn.go', { type: 'submit' }, 'Start match')),
       ),
     ),
     corner(),
   );
+}
+
+/** From the results of a practice match back to its settings. */
+export function soloAgain() {
+  net.leave();
+  home();
+  solo();
 }

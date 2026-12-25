@@ -6,6 +6,7 @@ import { face, h } from '../app/dom.js';
 import { sfx } from '../sound/sfx.js';
 import { editLook } from './editor.js';
 import { prefs } from '../app/state.js';
+import { btn } from '../app/widgets.js';
 
 export const thumb = (v) => h('img', { src: `/assets/venues/${v}/thumb.webp`, alt: '', draggable: false });
 export function venuePicker(value, pick) {
@@ -19,6 +20,7 @@ export function venuePicker(value, pick) {
           type: 'button',
           role: 'radio',
           'aria-checked': String(v === value),
+          title: VENUES[v].line,
           onclick: (e) => {
             for (const b of g.children) b.setAttribute('aria-checked', String(b === e.currentTarget));
             sfx('tap');
@@ -27,7 +29,6 @@ export function venuePicker(value, pick) {
         },
         thumb(v),
         h('b', null, VENUES[v].name),
-        h('small', null, VENUES[v].line),
       ),
     ),
   );
@@ -85,9 +86,9 @@ export function charPicker(value, pick, team = 0) {
               face(own),
               h('b', null, 'My player'),
             ),
-            h('button.btn.quiet', { type: 'button', onclick: edit }, 'Change'),
+            btn('Change', edit),
           )
-        : h('button.btn.quiet.make', { type: 'button', onclick: edit }, 'Make your own player'),
+        : btn('Make your own player', edit, 'quiet make', 'plus'),
     );
   };
   draw();

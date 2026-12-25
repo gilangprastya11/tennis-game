@@ -3,13 +3,13 @@ import { S, prefs } from '../app/state.js';
 import { letSleep, net } from '../app/session.js';
 import { h } from '../app/dom.js';
 import { sfx } from '../sound/sfx.js';
-import { corner, shake, show, toast } from '../app/widgets.js';
+import { btn, corner, logo, shake, show, toast } from '../app/widgets.js';
 import { joinForm } from './join.js';
 import { solo } from './solo.js';
 import { demo, ensureWorld, startDemo } from '../app/stage.js';
 
 export function home() {
-  Object.assign(S, { room: null, you: null, lineup: null, busy: false, device: 'screen' });
+  Object.assign(S, { room: null, you: null, lineup: null, busy: false, solo: false, device: 'screen' });
   history.replaceState(null, '', '/');
   letSleep();
   const input = h('input', {
@@ -31,39 +31,39 @@ export function home() {
     onblur: () => box.classList.remove('focus'),
   });
   const cells = Array.from({ length: 6 }, (_, i) => h('b', { class: i === 0 ? 'cur' : '' })),
-    box = h('label.pinbox', null, h('span.plates.big', { 'aria-hidden': 'true' }, cells), input);
+    box = h('label.pinbox', null, h('span.cells', { 'aria-hidden': 'true' }, cells), input);
   show(
     'home',
     h(
       'div.home',
       null,
+      h('header', null, logo('h1'), h('p', null, 'Tennis with friends, right in your browser')),
       h(
-        'header',
+        'div.sheet.entry',
         null,
-        h('h1', null, 'Dermaga Open'),
-        h('p', null, 'Tennis for up to twelve people. Share a PIN and play together from any phone or computer.'),
-      ),
-      h(
-        'form.joinrow',
-        {
-          onsubmit: (e) => {
-            e.preventDefault();
-            if (input.value.length < 6) {
-              input.focus();
-              toast('Enter the 6-digit PIN from the host screen.');
-              return shake();
-            }
-            joinForm(input.value);
+        h(
+          'form.joinrow',
+          {
+            onsubmit: (e) => {
+              e.preventDefault();
+              if (input.value.length < 6) {
+                input.focus();
+                toast('Enter the 6-digit PIN from the host screen.');
+                return shake();
+              }
+              joinForm(input.value);
+            },
           },
-        },
-        box,
-        h('button.btn.go', { type: 'submit' }, 'Join'),
-      ),
-      h(
-        'div.homealt',
-        null,
-        h('button.btn.host', { type: 'button', onclick: () => host(false) }, 'Host a match'),
-        h('button.btn.quiet', { type: 'button', onclick: () => solo() }, 'Play against bots'),
+          h('span', null, 'Enter the PIN from the host\u2019s screen'),
+          box,
+          h('button.btn.go', { type: 'submit' }, 'Join'),
+        ),
+        h(
+          'div.homealt',
+          null,
+          btn('Host a match', host, 'dark', 'screen'),
+          btn('Play against bots', () => solo(), 'quiet', 'bot'),
+        ),
       ),
     ),
     corner(),
@@ -73,19 +73,18 @@ export function home() {
     .catch(() => {});
 }
 
-export function host(o) {
+function host() {
   if (S.busy) return;
   S.busy = true;
   S.device = 'screen';
-  S.autostart = !!o;
   net.enter({
     k: 'host',
-    name: prefs.name || (o ? 'You' : 'Host'),
-    char: o?.char ?? prefs.char,
-    auto: !o && !localStorage.getItem('char'),
-    plays: !!o,
+    name: prefs.name || 'Host',
+    char: prefs.char,
+    auto: !localStorage.getItem('char'),
+    plays: false,
     device: 'screen',
-    cfg: { venue: prefs.venue, ...o?.cfg },
+    cfg: { venue: prefs.venue },
   });
   setTimeout(() => {
     S.busy = false;

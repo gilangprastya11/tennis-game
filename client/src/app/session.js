@@ -22,11 +22,7 @@ export const net = new Net((m) => {
       stopDemo();
       syncVenue();
       $('.offline')?.remove();
-      history.replaceState(null, '', `/?pin=${m.pin}`);
-      if (S.autostart) {
-        S.autostart = false;
-        net.send({ k: 'start' });
-      }
+      if (!S.solo) history.replaceState(null, '', `/?pin=${m.pin}`);
       if (m.match) enterMatch(m.match);
       else route();
       keepAwake();
@@ -114,10 +110,19 @@ async function keepAwake() {
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && S.room) keepAwake();
+  if (S.solo && view) view.off = null; // practice stood still meanwhile, so set the clock again
 });
 function route() {
   const r = S.room;
   if (!r) return home();
+  if (S.solo && r.stage === 'lobby') {
+    // practice has no lobby; this only happens before the first match, or when one was stopped
+    if (S.screen === 'match') {
+      net.leave();
+      home();
+    }
+    return;
+  }
   if (r.stage === 'lobby') return lobby();
   if (r.stage === 'podium') return podium();
 }

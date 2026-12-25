@@ -1,7 +1,7 @@
 // Teams and places, shared by the server, the screens and the 3D view.
 export const TEAM = [
-  { name: 'Marigold', color: '#ffb81c', ink: '#3d2a00' },
-  { name: 'Violet', color: '#7a5cf0', ink: '#ffffff' },
+  { name: 'Orange', color: '#ffb81c', ink: '#3d2a00' },
+  { name: 'Purple', color: '#7a5cf0', ink: '#ffffff' },
 ];
 export const VENUES = {
   harbour: { name: 'Harbour', line: 'A pier over the lagoon' },

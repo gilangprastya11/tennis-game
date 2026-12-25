@@ -1,6 +1,7 @@
 // The avatar editor: a live player to turn around, and everything that can be changed.
 import { COLORS, COLOR_NAMES, FIELDS, PRESETS, decode, encode, randomAvatar } from '../../../shared/avatar.js';
 import { h } from '../app/dom.js';
+import { btn } from '../app/widgets.js';
 import { sfx } from '../sound/sfx.js';
 
 const HAIR_NAMES = ['Black', 'Dark brown', 'Brown', 'Chestnut', 'Blond', 'Platinum', 'Grey', 'Red', 'Pink', 'Blue'],
@@ -176,19 +177,17 @@ export function editLook(look, team, done) {
         'div.stage',
         { class: `t${team}` },
         canvas,
-        h(
-          'button.btn.quiet',
-          {
-            type: 'button',
-            onclick: () => {
-              Object.assign(a, randomAvatar());
-              sfx('join');
-              stage?.look(encode(a));
-              stage?.act();
-              draw();
-            },
-          },
+        btn(
           'Surprise me',
+          () => {
+            Object.assign(a, randomAvatar());
+            sfx('join');
+            stage?.look(encode(a));
+            stage?.act();
+            draw();
+          },
+          'quiet',
+          'dice',
         ),
       ),
       h(
@@ -197,7 +196,7 @@ export function editLook(look, team, done) {
         h('h2', null, 'Your player'),
         tabs,
         body,
-        h('button.btn.go', { type: 'button', onclick: () => d.close() }, 'Done'),
+        btn('Done', () => d.close(), 'go'),
       ),
     ),
   );

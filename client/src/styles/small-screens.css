@@ -1,8 +1,9 @@
-@media (max-width: 1420px) {
+/* Narrow windows, phones held upright, then phones held sideways. */
+@media (max-width: 1240px) {
   .dock .settings {
     display: grid;
     grid-template-columns: auto auto auto;
-    gap: 8px 18px;
+    gap: 8px 12px;
   }
 }
 @media (max-width: 1020px) and (min-width: 721px) {
@@ -13,29 +14,58 @@
     justify-self: center;
   }
 }
+/* on a phone the hint sits above the shot buttons, never behind them */
+.hud:has(.arms) .hint {
+  bottom: calc(112px + var(--safe-b));
+}
+
 @media (max-width: 720px) {
   .home {
-    padding-inline: 14px;
-    padding-top: calc(76px + var(--safe-t));
+    padding-top: calc(84px + var(--safe-t));
+    padding-bottom: calc(20px + var(--safe-b));
   }
-  .joinrow {
-    gap: 10px;
-    padding: 12px;
+  .home .logo {
+    font-size: min(17vw, 4.4rem);
   }
-  .joinrow .btn {
-    padding-inline: 18px;
+  .solo,
+  .join {
+    top: calc(24px + var(--control) + var(--safe-t));
+    translate: -50%;
+    max-height: calc(100% - 36px - var(--control) - var(--safe-t) - var(--safe-b));
   }
-  .plates.big {
-    font-size: min(9.2vw, 2.4rem);
+  .solo {
+    padding: 14px;
+    gap: 12px;
   }
+  .solobody {
+    grid-template-columns: 1fr;
+  }
+  .solobody .chars {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .solofoot > * {
+    width: 100%;
+  }
+  .solofoot .seg,
+  .solofoot .go {
+    flex: 1 1 auto;
+  }
+  .solofoot .seg button {
+    padding: 0 7px;
+  }
+
   .lobby {
     overflow-y: auto;
     pointer-events: auto !important;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-content: start;
-    gap: 10px;
-    padding: calc(66px + var(--safe-t)) 12px calc(14px + var(--safe-b));
+    gap: 8px;
+    padding: calc(24px + var(--control) + var(--safe-t)) 12px calc(140px + var(--safe-b));
+  }
+  .lobby > .logo {
+    top: calc(22px + var(--safe-t));
   }
   .board,
   .team,
@@ -43,71 +73,96 @@
     position: static;
     translate: none;
     width: auto;
+    max-width: none;
   }
-  .board {
-    grid-column: 1 / -1;
-    padding: 16px;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .board .huge {
-    font-size: min(11vw, 3rem);
-  }
-  .qr {
-    width: 104px;
-  }
+  .board,
   .dock {
     grid-column: 1 / -1;
-    display: grid;
-    gap: 14px;
-    padding: 16px;
+  }
+  .board {
+    gap: 12px;
+    padding-right: 12px;
+  }
+  .how {
+    flex: 1;
+    min-width: 0;
+  }
+  .how .pincode {
+    font-size: min(8.6vw, 2.3rem);
+  }
+  .qr {
+    width: 76px;
+  }
+  .board .btn span {
+    display: none;
+  }
+  .dock {
+    display: block;
   }
   .settings,
   .dock .settings {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 6px;
   }
-  .seg button {
+  /* label on the left, choices on the right; a floated legend can join a flex row */
+  .dock .seg {
+    display: flex;
+    align-items: center;
+  }
+  .dock .seg legend {
+    float: left;
+    flex: 0 0 66px;
+    padding: 0;
+  }
+  .dock .seg > div,
+  .dock .place > button {
     flex: 1;
   }
+  /* starting the match is always in reach */
   .launch {
-    min-width: 0;
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    justify-items: center;
+    padding: 10px 12px calc(10px + var(--safe-b));
+    background: var(--foam);
+    box-shadow: 0 -6px 20px #0b2f3c26;
   }
-  .solo {
-    grid-template-columns: 1fr;
-    padding: 18px;
+  .launch .row {
+    width: 100%;
   }
-  .solo .btn.go {
-    min-width: 0;
+  .launch .note {
+    order: 0;
+  }
+  .launch .btn {
     flex: 1;
   }
+
   .editor {
     width: 100%;
-    max-width: none;
     height: 100%;
-    max-height: none;
     margin: 0;
   }
   .editor .sheet {
     height: 100dvh;
+    max-height: none;
     border-radius: 0;
     box-shadow: none;
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, 4fr) minmax(0, 5fr);
     gap: 10px;
-    padding: calc(8px + var(--safe-t)) 12px calc(8px + var(--safe-b));
+    padding: calc(8px + var(--safe-t)) 12px calc(10px + var(--safe-b));
   }
   .panel {
-    padding: 0 0 5px;
+    padding: 0;
     gap: 8px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .panel h2 {
     display: none;
   }
-  .panel {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
+
   .hud .top {
     grid-template-columns: auto 1fr;
     gap: 8px;
@@ -116,8 +171,6 @@
     grid-column: 1 / -1;
     grid-row: 2;
     justify-self: center;
-    gap: 7px;
-    padding: 5px 7px;
   }
   .side {
     min-width: 0;
@@ -125,15 +178,11 @@
   .hud .names {
     display: none;
   }
-  .hud .faces .face {
-    width: 34px;
-    height: 34px;
-  }
   .call {
     top: 27%;
   }
   body[data-screen='match'] #toast {
-    top: calc(128px + var(--safe-t));
+    top: calc(118px + var(--safe-t));
   }
   .results {
     right: 12px;
@@ -144,6 +193,9 @@
     translate: none;
     max-height: 60%;
   }
+  .results .btn {
+    flex: 1;
+  }
   body[data-device='pad'] .results {
     top: 50%;
     bottom: auto;
@@ -151,70 +203,212 @@
     max-height: 80%;
   }
 }
+
 @media (max-height: 520px) {
+  :root {
+    --control: 38px;
+  }
+  .home {
+    padding-block: 14px;
+  }
+  .home .logo {
+    font-size: 3.2rem;
+  }
+  .entry {
+    width: min(620px, 100%);
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    padding: 14px;
+  }
+  .homealt {
+    grid-template-columns: 1fr;
+    padding: 0 0 0 14px;
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+  .solo {
+    padding: 12px 14px;
+    gap: 10px;
+    width: min(700px, calc(100% - 120px));
+  }
+  .solofoot {
+    padding-top: 10px;
+  }
+  .solobody .venues img {
+    aspect-ratio: 16 / 7;
+  }
+  .solobody .chars .face {
+    aspect-ratio: 1.25;
+    object-fit: contain;
+  }
+  .solo .seg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .solo .seg legend {
+    float: left;
+    padding: 0;
+  }
+  .join,
+  dialog:has(.looks) {
+    width: min(560px, calc(100% - 120px));
+  }
+  .join {
+    gap: 9px;
+    padding: 12px 16px;
+  }
+  .join .chars,
+  dialog .chars {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  .choice {
+    grid-template-columns: auto 1fr;
+    column-gap: 9px;
+    padding: 8px 12px;
+  }
+  .choice > span {
+    grid-row: span 2;
+    align-self: center;
+  }
+  .choice svg {
+    margin: 0;
+  }
+  dialog:has(.venues) {
+    width: min(720px, calc(100% - 24px));
+  }
+  dialog .venues {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  /* help on the left, actions on the right */
+  dialog:has(.help) {
+    width: min(680px, calc(100% - 24px));
+  }
+  dialog .sheet:has(.help) {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px 18px;
+  }
+  .sheet:has(.help) .sheethead {
+    grid-column: 1 / -1;
+  }
+  .sheet:has(.help) .items {
+    align-content: start;
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .lobby > .logo {
+    font-size: 1.15rem;
+    top: calc(20px + var(--safe-t));
+  }
+  .board {
+    padding: 7px 12px 7px 7px;
+    gap: 12px;
+  }
+  .qr {
+    width: 66px;
+  }
+  .how .pincode {
+    font-size: 1.8rem;
+  }
+  .board .btn span {
+    display: none;
+  }
+  .team {
+    top: calc(56px + var(--safe-t));
+    padding: 8px 10px;
+  }
+  .team li {
+    min-height: 30px;
+  }
+  .team .btn i {
+    display: none;
+  }
+  .results {
+    top: auto;
+    bottom: 12px;
+    translate: none;
+    max-height: calc(100% - 72px);
+    padding: 12px 16px;
+    gap: 6px;
+  }
+  .results tbody th,
+  .results td {
+    padding-block: 2px;
+  }
+  .dock {
+    bottom: calc(8px + var(--safe-b));
+    padding: 8px 12px 10px;
+    gap: 18px;
+  }
+  .dock .settings {
+    gap: 5px 10px;
+  }
+  .dock .seg legend {
+    padding-bottom: 1px;
+    font-size: 0.77rem;
+  }
+  .launch .row {
+    flex-direction: column;
+  }
+  .launch .note {
+    order: 0;
+  }
+  .launch {
+    justify-items: stretch;
+    max-width: 176px;
+    text-align: center;
+  }
+  .mine {
+    width: min(480px, calc(100% - 200px));
+    padding: 12px 16px;
+    gap: 9px;
+  }
+  body[data-device='pad'] .mine .chars {
+    grid-template-columns: repeat(8, 1fr);
+  }
+
+  .editor {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
   .editor .sheet {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     grid-template-rows: none;
     height: 100dvh;
+    max-height: none;
     padding: 8px 12px;
     border-radius: 0;
   }
-  .editor {
-    width: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-  }
   .panel {
+    padding: 0;
     gap: 6px;
+    grid-template-rows: auto minmax(0, 1fr) auto;
   }
   .panel h2 {
     display: none;
   }
-  .panel {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-  .panel .btn {
-    min-height: 42px;
-    padding-block: 6px;
-  }
-  .home {
-    padding-block: 12px;
-  }
-  h1 {
-    font-size: 3.4rem;
-  }
-  .home header p {
-    margin-top: 14px;
-  }
-  .homealt {
-    margin-top: 10px;
-  }
-  .join {
-    width: min(680px, calc(100% - 24px));
-  }
-  .join .chars {
-    grid-template-columns: repeat(8, 1fr);
-  }
+
   .hud .top {
     inset-block-start: 6px;
   }
-  .score {
-    padding: 3px 8px;
-  }
-  .faces .face {
-    width: 32px;
-    height: 32px;
-  }
-  .plates.huge {
-    font-size: 2.3rem;
+  .cams {
+    top: calc(50px + var(--safe-t));
   }
   .zone {
-    top: 60px;
+    top: 56px;
   }
+  .hud:has(.arms) .hint,
   .hint {
     bottom: auto;
-    top: 66px;
+    top: 58px;
+  }
+  body[data-screen='match'] #toast {
+    top: auto;
+    bottom: calc(14px + var(--safe-b));
+    max-width: 380px;
   }
   .padstate {
     top: 66px;

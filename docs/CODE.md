@@ -14,6 +14,7 @@
 | Home, join, lobby or results screens | `client/src/screens/` |
 | Your own player reacting at once on a slow connection | `client/src/court/view-own.js`, `predict.js` |
 | Your own hits showing at once on a slow connection | `client/src/court/guess.js`, `view-guess.js` |
+| Matches against bots, which run without the server | `client/src/app/practice.js`, `client/src/screens/solo.js` |
 | How a watching host joins as a player | `client/src/screens/join-in.js` |
 | Keys, touch, gamepad and phone swings | `client/src/app/controls.js` |
 | Running and foot movement | `client/src/players/character-legs.js` |
@@ -23,7 +24,11 @@
 | How bots decide | `shared/match-bots.js` |
 | Serving, swinging and where the ball goes | `shared/match-shots.js` |
 | Points, games and turns | `shared/match.js` |
-| Colours, buttons and text styles | `client/src/styles/base.css` |
+| Colours and text styles | `client/src/styles/base.css` |
+| Buttons, switches and text fields | `client/src/styles/buttons.css`, made by `btn`, `ibtn` and `seg` in `client/src/app/widgets.js` |
+| Panels, windows and the menu | `client/src/styles/windows.css`, `client/src/screens/menu.js` |
+| Choosing a character or a court | `client/src/screens/pickers.js`, `client/src/styles/pickers.css` |
+| The name of the game | `GAME` in `client/src/app/state.js`; the signs on the courts are in `tools/blender/rooftop.py` and `stadium.py` |
 
 ## Folders
 
@@ -33,7 +38,7 @@
 - `client/src/players/` is the characters. `character.js` holds the `Character` class; `character-*.js` files add legs and arms.
 - `client/src/dev/` is only for the picture tools in `tools/`.
 - `shared/` runs on the server and in the browser. `match.js` holds the `Match` class; `match-*.js` files add shots, bots and movement.
-- `client/src/styles/` has one file per screen. `small-screens.css` comes last because it adjusts the others.
+- `client/src/styles/` has one file per screen, after four shared ones (`base`, `buttons`, `windows`, `pickers`). `small-screens.css` comes last because it adjusts the others.
 
 ## Habits
 

@@ -348,19 +348,16 @@ export class Character {
       aw = Math.max(aw, armsUp);
       A.on *= 1 - armsUp;
     }
+    let wave = 0;
     if (mood === 'wave') {
-      const k = sm(0, 0.2, m) * (1 - sm(1.5, 1.85, m));
-      this._goal(
-        A,
-        k,
-        [-0.3, 0.74, 0.14],
-        [-0.05, -0.55, 0.83],
-        [0.9, 0, 0.1],
-        [0.36 + Math.sin(m * 11) * 0.075, 1.4, 0.14],
-      );
-      A.on *= 1 - k;
-      aw = Math.max(aw, k);
-      if (m > 1.9) this.mood = 'idle';
+      // only the free arm waves; the racket arm keeps doing what it was doing
+      wave = sm(0, 0.3, m) * (1 - sm(1.4, 2, m));
+      // from a relaxed stance the hand goes straight back to the side, not to the racket first
+      const share = (wave + 1e-4) / (wave + 1e-4 + aw * (1 - wave)),
+        hand = [0.36 + Math.sin(m * 11) * 0.075, 1.4, 0.14];
+      for (let i = 0; i < 3; i++) A.l[i] = lerp(A.l[i], hand[i], share);
+      A.on *= 1 - share;
+      if (m > 2.4) this.mood = 'idle';
     }
 
     // ---- when the plan changes, carry the old momentum instead of snapping
@@ -375,6 +372,7 @@ export class Character {
     this.lastArms ??= arr();
     for (const f of FIELDS) for (let i = 0; i < 3; i++) this.lastArms[f][i] = A[f][i];
     this.aw = damp(this.aw, aw, live ? 60 : 16, dt);
+    this.awL = damp(this.awL ?? 0, Math.max(aw, wave), live ? 60 : 16, dt); // the left arm, which can wave by itself
 
     // ---- skeleton in model space; feet first, because the ground does not move
     this._fk(pose);

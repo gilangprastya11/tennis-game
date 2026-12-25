@@ -1,3 +1,5 @@
+import { Practice } from './practice.js';
+
 // One socket, automatic reconnection, and a memory of your seat in the room.
 const seat = {
   get: () => {
@@ -30,11 +32,23 @@ export class Net {
   static seat = seat;
   /** first: the message that gets us into a room. Repeated with the seat token after a drop. */
   enter(first) {
+    this._endPractice();
     this.want = first;
     this.tries = 0;
     this._dial();
   }
+  /** A match against bots, played on this device alone: no room on the server and no delay. */
+  practise(o) {
+    this.leave();
+    this.rtt = 0;
+    this.practice = new Practice((m) => this.on(m), o);
+  }
+  _endPractice() {
+    this.practice?.stop();
+    this.practice = null;
+  }
   leave() {
+    this._endPractice();
     this.send({ k: 'leave' });
     this.want = null;
     seat.set(null);
@@ -44,6 +58,7 @@ export class Net {
     w?.close();
   }
   send(m) {
+    if (this.practice) return this.practice.handle(m);
     if (this.open) this.ws.send(JSON.stringify(m));
   }
   _ping() {

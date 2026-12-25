@@ -1,0 +1,84 @@
+/* Choosing a character and a court. */
+.looks {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.chars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.chars button,
+.own > button:first-child,
+.venues button {
+  border-radius: var(--round);
+  background: var(--tint);
+  transition: background 0.12s;
+}
+.chars button:hover,
+.own > button:first-child:hover,
+.venues button:hover {
+  background: var(--tint-2);
+}
+.chars [aria-checked='true'],
+.own [aria-pressed='true'],
+.venues [aria-checked='true'] {
+  background: #fff1cd !important;
+  box-shadow: inset 0 0 0 2px var(--mari);
+}
+.chars .face {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 2px;
+  border-radius: var(--round);
+  background: none;
+}
+.own {
+  display: flex;
+  gap: 8px;
+}
+.own > button:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 12px 3px 5px;
+  font-size: 0.93rem;
+  text-align: left;
+}
+.own b {
+  font-weight: 650;
+}
+.own .face {
+  width: 34px;
+  height: 34px;
+  background: none;
+}
+.own .btn {
+  min-height: 40px;
+}
+.venues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.venues button {
+  display: grid;
+  padding: 4px 4px 6px;
+  text-align: left;
+}
+.venues img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 7px;
+  margin-bottom: 5px;
+}
+.venues b {
+  padding-inline: 5px;
+  font-size: 0.89rem;
+  font-weight: 650;
+  line-height: 1.2;
+}

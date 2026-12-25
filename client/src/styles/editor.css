@@ -1,16 +1,16 @@
 /* avatar editor */
 .editor {
-  width: min(880px, calc(100% - 24px));
+  width: min(760px, calc(100% - 24px));
 }
 .editor .sheet {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 20px;
-  padding: 16px;
-  height: min(640px, calc(100dvh - 24px));
+  gap: 16px;
+  padding: 12px;
+  height: min(560px, calc(100dvh - 24px));
 }
 .stage {
   position: relative;
-  border-radius: 14px;
+  border-radius: 10px;
   overflow: hidden;
   background: var(--lagoon);
   min-height: 0;
@@ -36,11 +36,8 @@
 }
 .stage .btn {
   position: absolute;
-  left: 12px;
-  bottom: 16px;
-  min-height: 44px;
-  padding: 8px 16px;
-  font-size: 1rem;
+  left: 10px;
+  bottom: 10px;
 }
 .blind .stage::after {
   content: 'The preview could not load. Your choices still count.';
@@ -53,33 +50,16 @@
 .panel {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: 10px;
   min-height: 0;
-  padding: 4px 4px 5px 0;
-}
-.tabs {
-  display: flex;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 12px;
-  background: var(--shell);
-}
-.tabs button {
-  flex: 1;
-  min-height: 42px;
-  border-radius: 9px;
-  font-weight: 650;
-}
-.tabs [aria-selected='true'] {
-  background: var(--ink);
-  color: #fff;
+  padding: 6px 4px 2px 0;
 }
 .fields {
   overflow-y: auto;
   display: grid;
   align-content: start;
-  gap: 16px;
-  padding: 4px 8px 10px 7px;
+  gap: 14px;
+  padding: 4px 6px 8px 4px;
   overscroll-behavior: contain;
 }
 .fields:focus {
@@ -92,37 +72,39 @@
 }
 .fields legend {
   font-weight: 650;
-  padding: 0 0 7px;
+  padding: 0 0 6px;
+  font-size: 0.87rem;
 }
 .fields fieldset > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 .fields p {
-  font-size: 0.95rem;
-  color: #2e5a66;
+  font-size: 0.87rem;
+  color: var(--mute);
 }
 .pick button {
-  min-height: 42px;
-  padding: 0 14px;
-  border-radius: 11px;
-  background: var(--shell);
-  font-weight: 650;
+  min-height: calc(var(--control) - 6px);
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--tint);
+  font-weight: 600;
+  font-size: 0.89rem;
 }
 .pick [aria-checked='true'] {
-  background: var(--ink);
-  color: #fff;
+  background: #fff1cd;
+  box-shadow: inset 0 0 0 2px var(--mari);
 }
 .paint button {
-  width: 42px;
-  height: 42px;
+  width: calc(var(--control) - 8px);
+  height: calc(var(--control) - 8px);
   border-radius: 50%;
   background: var(--c);
   box-shadow: inset 0 0 0 1.5px #0b2f3c40;
 }
 .paint [aria-checked='true'] {
   box-shadow:
-    0 0 0 3px var(--foam),
-    0 0 0 6px var(--ink);
+    0 0 0 2px var(--foam),
+    0 0 0 4px var(--ink);
 }

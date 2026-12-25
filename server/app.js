@@ -222,6 +222,6 @@ export function createApp({ dist = DIST, middleware } = {}) {
 export function banner(port) {
   const lan = lanAddress();
   console.log(
-    `\n  Dermaga Open is running\n  This computer   http://localhost:${port}${lan ? `\n  Same wifi       http://${lan}:${port}` : ''}\n  Play over the internet: npm run share\n`,
+    `\n  Tennis Yuk is running\n  This computer   http://localhost:${port}${lan ? `\n  Same wifi       http://${lan}:${port}` : ''}\n  Play over the internet: npm run share\n`,
   );
 }

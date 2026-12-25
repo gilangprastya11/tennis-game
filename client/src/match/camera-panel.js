@@ -1,7 +1,7 @@
 // The camera button in a match, the panel it opens, and the V key.
 import { h } from '../app/dom.js';
 import { S, touch } from '../app/state.js';
-import { $, ibtn, toast } from '../app/widgets.js';
+import { $, hideToast, ibtn, toast } from '../app/widgets.js';
 import { cameras, setCamera } from './camera.js';
 import { PICTURES } from './camera-pictures.js';
 
@@ -20,6 +20,7 @@ function toggle(e) {
 }
 
 function open() {
+  hideToast();
   const choice = ({ id, name }) =>
     h(
       'button',
