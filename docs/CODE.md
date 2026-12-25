@@ -12,7 +12,8 @@
 | Words like "Perfect" and "Your serve" | `client/src/match/calls.js` |
 | A phone used as a racket | `client/src/match/racket.js` |
 | Home, join, lobby or results screens | `client/src/screens/` |
-| Your own player reacting at once on a slow connection | `client/src/court/predict.js` |
+| Your own player reacting at once on a slow connection | `client/src/court/view-own.js`, `predict.js` |
+| Your own hits showing at once on a slow connection | `client/src/court/guess.js`, `view-guess.js` |
 | How a watching host joins as a player | `client/src/screens/join-in.js` |
 | Keys, touch, gamepad and phone swings | `client/src/app/controls.js` |
 | Running and foot movement | `client/src/players/character-legs.js` |

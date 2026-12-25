@@ -1,6 +1,6 @@
 // Authoritative tennis match. No DOM, no Node APIs: the server runs it for rooms
 // and the browser runs it for the demo match behind the home screen.
-import { CHARACTERS, CHAR_NAMES, PACES, rng } from './rules.js';
+import { CHARACTERS, CHAR_NAMES, LATE_NEWS, PACES, rng } from './rules.js';
 import { COURT, inCourt, inServiceBox, sideOf } from './court.js';
 import { shots } from './match-shots.js';
 import { bots } from './match-bots.js';
@@ -282,7 +282,8 @@ export class Match {
     const b = this.bounceList[this.bounceIdx];
     if (!b) return;
     // Remote swings are judged slightly in the past, so wait a moment before calling a second bounce.
-    const grace = this.bounceIdx === 1 ? 0.14 : 0;
+    const person = this.court[1 - team].some((id) => !this.players.get(id).bot),
+      grace = this.bounceIdx === 1 ? (person ? LATE_NEWS : 0.14) : 0;
     if (this.t < b.t + grace) return;
     if (this.bounceIdx === 0) {
       const ok = serve ? inServiceBox(b.x, b.z, 1 - team, this.boxX) : inCourt(b.x, b.z, 1 - team, this.cfg.doubles);

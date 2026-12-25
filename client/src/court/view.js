@@ -10,6 +10,8 @@ import { ball } from './view-ball.js';
 import { people } from './view-people.js';
 import { party } from './view-party.js';
 import { cameras } from './view-cameras.js';
+import { own } from './view-own.js';
+import { guesses } from './view-guess.js';
 import { Predictor } from './predict.js';
 
 export class View {
@@ -185,6 +187,7 @@ export class View {
     this.delay = 0.08;
     this.jit = 0;
     this.phase = 'idle';
+    this.phaseAt = 0;
     this.serving = null;
     this.slip = new THREE.Vector3();
     this.ball.visible = this.blob.visible = this.land.visible = false;
@@ -270,6 +273,11 @@ export class View {
     this.cfg = st.cfg;
     this._lineup(st.lineup);
     this.phase = st.phase;
+    this.phaseAt = st.t;
+    this.second = st.second;
+    this.rally = 0;
+    this.guess = null;
+    this.heardHit = -9;
     this.serving = st.serving;
     if (st.ball) this._setPath(st.ball);
     this.cams.forEach((c) => (c.userData.init = false));
@@ -303,6 +311,7 @@ export class View {
         return false;
       });
       this._sample(dt);
+      this._guessStep();
       ballPos = this._ball(dt);
     }
     for (const [id, c] of this.chars) this._person(id, c, dt, ballPos);
@@ -368,4 +377,4 @@ export class View {
     r.setScissorTest(false);
   }
 }
-Object.assign(View.prototype, events, ball, people, party, cameras);
+Object.assign(View.prototype, events, own, guesses, ball, people, party, cameras);

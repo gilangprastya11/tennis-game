@@ -372,3 +372,22 @@ test('aiming at the open court beats hitting at random', () => {
   assert.ok(won / all > 0.6, `aimer won only ${won}/${all}`);
   assert.ok(clean > 5, `only ${clean} clean winners`);
 });
+test('a server who steers while walking to their spot is not snapped sideways', () => {
+  const m = new Match({ doubles: false, games: 2, seed: 5 });
+  m.addPlayer({ id: 'h', name: 'H', char: 'ayu', team: 0 });
+  m.start();
+  run(m, 20, (q) => q.phase !== 'serve');
+  assert.equal(m.serving, 'h');
+  const p = m.players.get('h');
+  Object.assign(p, { x: -4, z: 5 }); // still far from the baseline
+  m.input('h', 1, 0);
+  let jump = 0;
+  for (let i = 0; i < 120; i++) {
+    const x = p.x,
+      z = p.z;
+    m.step(DT);
+    jump = Math.max(jump, Math.hypot(p.x - x, p.z - z));
+  }
+  assert.ok(jump < 0.2, `moved ${jump} m in one step`);
+  assert.ok(Math.abs(p.z - p.home.z) < 0.3, 'reaches the baseline');
+});

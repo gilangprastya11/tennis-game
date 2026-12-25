@@ -40,16 +40,18 @@ export const controls = new Controls({
       if (S.lineup?.bench.flat().includes(S.you)) net.send({ k: 'cheer' });
       return;
     }
+    const court = aim ? toCourt(aim).map((v) => +v.toFixed(2)) : null;
     const t = (S.device === 'pad' ? padTime() : view.rt) - at / 1000;
     net.send({
       k: 'sw',
       s: type,
-      a: aim ? toCourt(aim).map((v) => +v.toFixed(2)) : null,
+      a: court,
       p: +power.toFixed(2),
       m: motion ? 1 : 0,
       t: +t.toFixed(3),
     });
-    if (S.device !== 'pad') view.localSwing();
+    if (S.device !== 'pad')
+      view.localSwing({ type, aim: court && { x: court[0], z: court[1] }, power, motion: !!motion }, t);
   },
   cheer: () => net.send({ k: 'cheer' }),
 });

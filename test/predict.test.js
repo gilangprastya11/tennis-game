@@ -17,7 +17,7 @@ function run() {
     v += Math.max(-40 * DT, Math.min(40 * DT, (on ? HUMAN_SPEED : 0) - v));
     x += v * DT;
     truth.push(x);
-    p.update(DT, { x: on ? 1 : 0, z: 0 }, LAG, 0.8, true);
+    p.update(DT, { x: on ? 1 : 0, z: 0 }, LAG, HUMAN_SPEED);
     shown.push((truth[i - Math.round(LAG / DT)] ?? 0) + p.x);
   }
   return { truth, shown };
@@ -34,6 +34,6 @@ test('the prediction matches where the server puts you, without stalls or slidin
 });
 test('nothing is added while the game moves the player itself', () => {
   const p = new Predictor();
-  for (let i = 0; i < 30; i++) p.update(DT, { x: 1, z: 0 }, LAG, 0.8, false);
+  for (let i = 0; i < 30; i++) p.update(DT, { x: 1, z: 0 }, LAG, 0);
   assert.equal(p.x, 0);
 });

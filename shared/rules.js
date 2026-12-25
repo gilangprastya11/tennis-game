@@ -20,6 +20,7 @@ export const LEVELS = {
 };
 
 export const MAX_LAG = 0.4; // how far back in time a swing may be judged, for players far from the server
+export const LATE_NEWS = 0.3; // how long the umpire waits for a swing that may still be travelling here
 export const LEAD = 0.1; // seconds between pressing and the racket meeting the ball
 export const EARLY = 0.34,
   LATE = 0.17; // how far off a swing may be and still connect (normal pace)

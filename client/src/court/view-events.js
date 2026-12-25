@@ -1,10 +1,10 @@
 // What happens in a match, as it arrives from the server.
 import { ballAt, bounces, netHit } from '../../../shared/ball.js';
-import { COURT, sideOf } from '../../../shared/court.js';
+import { sideOf } from '../../../shared/court.js';
 import * as THREE from 'three';
 import { TEAM } from '../../../shared/venues.js';
 import { LEAD } from '../../../shared/rules.js';
-import { SHOT_COLOR, clamp, damp } from './helpers.js';
+import { SHOT_COLOR, clamp } from './helpers.js';
 import { setHush } from '../sound/places.js';
 import { sfx } from '../sound/sfx.js';
 
@@ -23,7 +23,8 @@ export const events = {
     if (this.snaps.length > 40) this.snaps.shift();
     if (m.ev) for (const e of m.ev) this.queue.push(e);
   },
-  _setPath(e) {
+  /** glide: the ball was already shown on nearly this path, so ease onto it. */
+  _setPath(e, glide = false) {
     const old = this.path && this.ball.visible ? this.ball.position.clone() : null;
     if (!e.segs) {
       this.path = null;
@@ -37,7 +38,8 @@ export const events = {
     if (old) {
       const p = ballAt(e.segs, this.rt);
       this.slip.set(old.x - p.x, old.y - p.y, old.z - p.z);
-      if (this.slip.length() > 4) this.slip.set(0, 0, 0);
+      if (this.slip.length() > (glide ? 9 : 4)) this.slip.set(0, 0, 0);
+      this.slipRate = glide ? 6 : 15;
     } else this.slip.set(0, 0, 0);
     this.trailCol.set(SHOT_COLOR[e.type] ?? '#fff');
     for (const m of [this.landRing, this.landDot, this.landIn]) m.material.color.copy(this.trailCol);
@@ -81,18 +83,21 @@ export const events = {
         break;
       case 'phase':
         this.phase = e.phase;
+        this.phaseAt = e.t ?? this.rt;
         this.serving = e.serving;
+        this.second = e.second;
+        if (e.phase !== 'rally') this.rally = 0;
         setHush(e.phase === 'toss' || e.phase === 'rally');
         if (e.phase === 'serve') for (const id of this.court.flat()) this.chars.get(id)?.setMood('idle', this.now);
         this.on('phase', e);
         break;
       case 'ball':
-        this._setPath(e);
+        this._setPath(e, this._guessBall(e));
         break;
       case 'swing': {
         const c = this.chars.get(e.id);
         if (!c) break;
-        c.swing = {
+        const sw = {
           kind: e.kind,
           tp: e.tp,
           tHit: e.tHit,
@@ -107,32 +112,31 @@ export const events = {
                   })()
                 : null,
         };
+        if (!this._ownSwing(c, sw)) c.swing = sw;
         if (!c.mine && !this.quiet)
           sfx('whoosh', { p: c.root.position, v: e.q === 'miss' ? 1 : 0.55, wait: e.tHit - 0.02 - this.rt });
-        if (e.q === 'miss') this.on('miss', e);
+        if (e.q === 'miss') {
+          if (c.mine) this._guessWrong();
+          this.on('miss', e);
+        }
         break;
       }
       case 'hit': {
-        const big = e.q === 'perfect',
-          c = this.chars.get(e.id);
-        if (!this.quiet) sfx('hit', e.q, e.type, { p: { x: e.x, y: e.y, z: e.z }, wait: e.t - this.rt });
+        const c = this.chars.get(e.id),
+          seen = c?.mine && this.guess?.shown,
+          heard = c?.mine && Math.abs(e.t - (this.heardHit ?? -9)) < 0.4;
+        this.rally = e.rally;
+        if (c?.mine) this.guess = null;
+        if (!this.quiet && !heard) sfx('hit', e.q, e.type, { p: { x: e.x, y: e.y, z: e.z }, wait: e.t - this.rt });
         this.on('hit', { ...e, mine: c?.mine });
-        this._at(e.t, () => {
-          const v = this.path?.segs[0].v ?? { x: 0, y: 0, z: -1 },
-            l = Math.hypot(v.x, v.y, v.z) || 1,
-            col = SHOT_COLOR[e.type];
-          this.fx.hit(e, { x: v.x / l, y: v.y / l, z: v.z / l }, e.q, e.type, col);
-          this.squash = 1;
-          this.squashUp = false;
-          if (big || e.type === 'smash') this._star(e, big ? '#ffe45c' : '#fff7c9', big ? 0.46 : 0.36, true);
-          if (e.type === 'smash' || (e.type === 'serve' && big)) this.cams.forEach((k) => (k.userData.shake = 0.16));
-        });
+        if (!seen) this._at(e.t, () => this._hitFx(e));
         break;
       }
       case 'fault':
         this.on('fault', e);
         break;
       case 'point': {
+        this._guessWrong();
         for (const t of [0, 1])
           for (const id of [...this.court[t], ...this.bench[t]])
             this.chars.get(id)?.setMood(t === e.team ? 'win' : 'lose', this.now);
@@ -159,17 +163,37 @@ export const events = {
     }
   },
   /** Starts my swing at once instead of waiting for the server to confirm it. */
-  localSwing() {
+  /** Sparks, squash and camera shake where racket and ball meet. */
+  _hitFx(e) {
+    const big = e.q === 'perfect',
+      v = this.path?.segs[0].v ?? { x: 0, y: 0, z: -1 },
+      l = Math.hypot(v.x, v.y, v.z) || 1,
+      col = SHOT_COLOR[e.type];
+    this.fx.hit(e, { x: v.x / l, y: v.y / l, z: v.z / l }, e.q, e.type, col);
+    this.squash = 1;
+    this.squashUp = false;
+    if (big || e.type === 'smash') this._star(e, big ? '#ffe45c' : '#fff7c9', big ? 0.46 : 0.36, true);
+    if (e.type === 'smash' || (e.type === 'serve' && big)) this.cams.forEach((k) => (k.userData.shake = 0.16));
+  },
+  /** inp and tp: what was sent to the server. */
+  localSwing(inp, tp) {
     const c = this.chars.get(this.me),
       tc = this.tc.get(this.me);
-    if (!c || c.swing || c.sit) return;
+    if (!c || (c.swing && this.rt < c.swing.tHit + 0.2) || c.sit) return;
+    const hit = this._guess(inp, tp);
+    if (hit) {
+      c.swing = { local: true, ...hit };
+      sfx('whoosh', { p: c.root.position, wait: Math.max(0, hit.tHit - this.rt - 0.02) });
+      return;
+    }
     if (this.phase === 'toss' && this.serving === this.me && this.path) {
       const h = this.rt + LEAD,
         b = ballAt(this.path.segs, h);
-      c.swing = { kind: 'serve', tHit: h, c: new THREE.Vector3(b.x, Math.max(1.6, b.y), b.z) };
+      c.swing = { local: true, kind: 'serve', tHit: h, c: new THREE.Vector3(b.x, Math.max(1.6, b.y), b.z) };
     } else if (this.phase === 'rally') {
       const near = tc && Math.abs(tc - this.rt - LEAD) < 0.35 && c.hitAt;
       c.swing = {
+        local: true,
         kind: near ? (c.hitAt.y > 1.95 ? 'smash' : c.fh ? 'fore' : 'back') : 'fore',
         tHit: near ? Math.max(this.rt + LEAD, tc - 0.12) : this.rt + LEAD,
         c: near ? c.hitAt.clone() : null,
@@ -199,24 +223,14 @@ export const events = {
       f = b === a ? 0 : clamp((this.rt - a.t) / (b.t - a.t || 1), 0, 1);
     for (const pa of a.p) {
       const c = this.chars.get(pa[0]);
+      if (c?.sit) c.shown = null;
       if (!c || c.sit) continue;
       const pb = b.p.find((q) => q[0] === pa[0]) ?? pa,
         L = (j) => pa[j] + (pb[j] - pa[j]) * f;
       Object.assign(c.pos, { x: L(1), z: L(2), vx: L(3), vz: L(4) });
       if (Math.hypot(pb[1] - pa[1], pb[2] - pa[2]) > 2) Object.assign(c.pos, { x: pb[1], z: pb[2] });
       this.tc.set(pa[0], pb[5] || pa[5]);
-      if (c.mine) {
-        const lead = this.lead,
-          side = sideOf(c.team),
-          go = this.phase === 'rally' && !(c.swing && this.rt < c.swing.tHit);
-        lead.update(dt, this.input, Math.min(0.45, this.delay + this.rtt), this.k, go);
-        c.pos.x = clamp(c.pos.x + lead.x, -COURT.boundX, COURT.boundX);
-        c.pos.z = side * clamp((c.pos.z + lead.z) * side, 0.9, COURT.boundZ);
-        if (go) {
-          c.pos.vx = damp(c.pos.vx, this.input.x * 5, 1, 0.5);
-          c.pos.vz = damp(c.pos.vz, this.input.z * 5, 1, 0.5);
-        }
-      }
+      if (c.mine) this._own(c, dt);
     }
   },
 };

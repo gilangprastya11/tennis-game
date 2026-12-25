@@ -56,12 +56,9 @@ export const moves = {
       acc = 130;
     } else if (this.phase === 'serve' || this.phase === 'fault') {
       if (p.id === this.serving && steer && this.t - this.since > 0.6) {
+        // move the spot to serve from, so a server who is still on the way there keeps walking
         const side = Math.sign(p.home.x);
-        p.x = side * clamp(p.x * side + p.input.x * side * 3 * dt, 0.35, halfWidth(this.cfg.doubles) - 0.4);
-        p.vx = p.input.x * 3;
-        p.vz = 0;
-        p.home.x = p.x;
-        return;
+        p.home.x = side * clamp(p.home.x * side + p.input.x * side * 3 * dt, 0.35, halfWidth(this.cfg.doubles) - 0.4);
       }
       if (steer && p.id !== this.serving && this.phase === 'serve') {
         wx = p.input.x * this._speed(p, true);

@@ -3,6 +3,7 @@ import { COURT, halfWidth, sideOf } from './court.js';
 import {
   EARLY,
   LATE,
+  LATE_NEWS,
   LEAD,
   MAX_LAG,
   LUNGE,
@@ -43,7 +44,9 @@ export const shots = {
   },
   _tossStep() {
     const p = this.players.get(this.serving);
-    if (!p.swing && this.t > p.tc + 0.24) this._swingServe(p, { aim: { x: 0, z: 0 } }, this.t - LEAD);
+    // Nobody swung: serve anyway. A person's swing may still be on its way here, so give it time to arrive.
+    const last = p.tc + 0.24;
+    if (!p.swing && this.t > last + (p.bot ? 0 : LATE_NEWS)) this._swingServe(p, { aim: { x: 0, z: 0 } }, last - LEAD);
   },
   _swingServe(p, inp, tp) {
     const err = tp + LEAD - p.tc;

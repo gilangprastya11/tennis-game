@@ -11,7 +11,7 @@ export const ball = {
     const P = this.path;
     if (!P) return null;
     const b = ballAt(P.segs, this.rt);
-    this.slip.multiplyScalar(Math.exp(-15 * dt));
+    this.slip.multiplyScalar(Math.exp(-(this.slipRate ?? 15) * dt));
     this.ball.visible = this.blob.visible = true;
     this.ball.position.set(b.x, b.y, b.z).add(this.slip);
     const sp = Math.hypot(b.vx, b.vy, b.vz);
